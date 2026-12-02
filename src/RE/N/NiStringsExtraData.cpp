@@ -50,47 +50,41 @@ namespace RE
 
 	bool NiStringsExtraData::Insert(const BSFixedString& a_element)
 	{
-		if (!a_element.empty() && !GetIndex(a_element)) {
-			auto oldValue = value;
-
-			value = NiAlloc<char*>(++size);
-
-			if (oldValue) {
-				for (std::uint32_t i = 0; i < size - 1; ++i) {
-					copy_string(value[i], oldValue[i]);
-
-					NiFree(oldValue[i]);
-				}
-				NiFree(oldValue);
-			}
-
-			copy_string(value[size - 1], a_element);
-
-			return true;
+		if (a_element.empty() || GetIndex(a_element)) {
+			return false;
 		}
 
-		return false;
+		const auto oldValue = value;
+		value = NiAlloc<char*>(size + 1);
+		if (oldValue) {
+			std::memcpy(value, oldValue, sizeof(char*) * size);
+			NiFree(oldValue);
+		}
+		copy_string(value[size++], a_element);
+
+		return true;
 	}
 
 	bool NiStringsExtraData::Remove(const BSFixedString& a_element)
 	{
-		if (auto index = GetIndex(a_element); index && !a_element.empty()) {
-			auto oldValue = value;
-
-			value = NiAlloc<char*>(--size);
-
-			for (std::uint32_t i = 0; i < size + 1; ++i) {
-				if (i != *index) {
-					copy_string(value[i], oldValue[i]);
-				}
-				NiFree(oldValue[i]);
-			}
-			NiFree(oldValue);
-
-			return true;
+		const auto index = GetIndex(a_element);
+		if (a_element.empty() || !index) {
+			return false;
 		}
 
-		return false;
+		const auto oldValue = value;
+		NiFree(oldValue[*index]);
+
+		if (--size == 0) {
+			value = nullptr;
+		} else {
+			value = NiAlloc<char*>(size);
+			std::memcpy(value, oldValue, sizeof(char*) * *index);
+			std::memcpy(value + *index, oldValue + *index + 1, sizeof(char*) * (size - *index));
+		}
+		NiFree(oldValue);
+
+		return true;
 	}
 
 	bool NiStringsExtraData::Replace(const BSFixedString& a_from, const BSFixedString& a_to)
