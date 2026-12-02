@@ -464,8 +464,8 @@ namespace RE
 		NiPointer<Actor>         GetActorDoingPlayerCommand() const;
 		float                    GetArmorValue(InventoryEntryData* a_form);
 		float                    GetDamage(InventoryEntryData* a_form);
-		float                    GetEquippedWeaponsDamage();
 		NiPointer<TESObjectREFR> GetGrabbedRef();
+		float                    GetInventoryDisplayDamage();
 		std::int32_t             GetItemCount(TESBoundObject* a_object);
 		std::uint32_t            GetNumTints(std::uint32_t a_tintType);
 		TintMask*                GetOverlayTintMask(TintMask* a_original);

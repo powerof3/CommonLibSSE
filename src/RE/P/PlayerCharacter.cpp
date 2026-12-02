@@ -106,16 +106,16 @@ namespace RE
 		return func(this, a_form);
 	}
 
-	float PlayerCharacter::GetEquippedWeaponsDamage()
-	{
-		using func_t = decltype(&PlayerCharacter::GetEquippedWeaponsDamage);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(0, 40252) };
-		return func(this);
-	}
-
 	NiPointer<TESObjectREFR> PlayerCharacter::GetGrabbedRef()
 	{
 		return grabbedObject.get();
+	}
+
+	float PlayerCharacter::GetInventoryDisplayDamage()
+	{
+		using func_t = decltype(&PlayerCharacter::GetInventoryDisplayDamage);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(39178, 40252) };
+		return func(this);
 	}
 
 	std::int32_t PlayerCharacter::GetItemCount(TESBoundObject* a_object)

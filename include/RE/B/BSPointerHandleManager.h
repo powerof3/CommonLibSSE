@@ -39,7 +39,7 @@ namespace RE
 		[[nodiscard]] static bool IsValid(const ObjectRefHandle& a_handle)
 		{
 			using func_t = decltype(&BSPointerHandleManager<TESObjectREFR>::IsValid);
-			static REL::Relocation<func_t> func{ RELOCATION_ID(75454, 77239) };
+			static REL::Relocation<func_t> func{ RELOCATION_ID(26544, 27163) };
 			return func(a_handle);
 		}
 
