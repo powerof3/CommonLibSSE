@@ -13,6 +13,7 @@
 #include "RE/S/Sexes.h"
 #include "RE/S/SoundLevels.h"
 #include "RE/T/TESActorBase.h"
+#include "RE/T/TESRace.h"
 #include "RE/T/TESRaceForm.h"
 
 namespace RE
@@ -241,7 +242,7 @@ namespace RE
 		bool                         AddPerk(BGSPerk* a_perk, std::int8_t a_rank);
 		bool                         AddPerks(const std::vector<BGSPerk*>& a_perks, std::int8_t a_rank);
 		void                         ChangeHeadPart(BGSHeadPart* a_target);
-		bool                         ContainsKeyword(std::string_view a_editorID);
+		bool                         ContainsKeywordString(std::string_view a_str) const;
 		[[nodiscard]] BGSHeadPart**  GetBaseOverlays() const;
 		BGSHeadPart*                 GetCurrentHeadPartByType(HeadPartType a_type);
 		BGSHeadPart*                 GetHeadPartByType(HeadPartType a_type);
@@ -251,11 +252,13 @@ namespace RE
 		std::optional<std::uint32_t> GetPerkIndex(BGSPerk* a_perk) const;
 		TESSpellList::SpellData*     GetSpellList();
 		TESRace*                     GetRace();
+		const TESRace*               GetRace() const;
 		TESNPC*                      GetRootFaceNPC();
 		[[nodiscard]] const TESNPC*  GetRootFaceNPC() const;
 		[[nodiscard]] SEX            GetSex() const;
 		Actor*                       GetUniqueActor();
-		bool                         HasApplicableKeywordString(std::string_view a_editorID);
+		bool                         HasKeywordByEditorID(std::string_view a_editorID) const;
+		bool                         HasKeywordByID(FormID a_formID) const;
 		bool                         HasOverlays();
 		bool                         InitWornObject(TESObjectREFR* a_ref, const BSTSmartPointer<BipedAnim>& a_bipedAnim, InventoryEntryData* a_entry);
 		bool                         IsInFaction(TESFaction* a_faction) const;
@@ -267,6 +270,20 @@ namespace RE
 		void                         SetSkinFromTint(NiColorA* a_result, TintMask* a_tintMask, bool a_fromTint);
 		bool                         SetSleepOutfit(BGSOutfit* a_outfit);
 		void                         UpdateNeck(BSFaceGenNiNode* a_faceNode);
+
+		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
+			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
+		[[nodiscard]] bool HasAnyKeywordByEditorID(R&& a_editorIDs) const
+		{
+			if (BGSKeywordForm::HasAnyKeywordByEditorID(a_editorIDs)) {
+				return true;
+			}
+			return race && race->HasAnyKeywordByEditorID(a_editorIDs);
+		}
+
+		// deprecated
+		[[deprecated("Use ContainsKeywordString instead")]] bool           ContainsKeyword(std::string_view a_editorID) const { return ContainsKeywordString(a_editorID); }
+		[[nodiscard, deprecated("Use HasKeywordByEditorID instead")]] bool HasApplicableKeywordString(std::string_view a_editorID) const { return HasKeywordByEditorID(a_editorID); }
 
 		// members
 		Skills                                   playerSkills;     // 190 - DNAM

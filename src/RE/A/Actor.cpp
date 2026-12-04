@@ -754,12 +754,6 @@ namespace RE
 		return nullptr;
 	}
 
-	bool Actor::HasKeywordString(std::string_view a_formEditorID)
-	{
-		const auto base = GetActorBase();
-		return base && base->HasApplicableKeywordString(a_formEditorID);
-	}
-
 	bool Actor::HasLineOfSight(TESObjectREFR* a_ref, bool& a_arg2)
 	{
 		using func_t = decltype(&Actor::HasLineOfSight);
