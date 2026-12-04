@@ -1,7 +1,5 @@
 #include "RE/T/TESNPC.h"
 
-#include "RE/T/TESRace.h"
-
 namespace RE
 {
 	TESNPC::HeadRelatedData::HeadRelatedData() :
@@ -56,15 +54,13 @@ namespace RE
 		return func(this, a_target);
 	}
 
-	bool TESNPC::ContainsKeyword(std::string_view a_editorID)
+	bool TESNPC::ContainsKeywordString(std::string_view a_str) const
 	{
-		if (ContainsKeywordString(a_editorID)) {
+		if (BGSKeywordForm::ContainsKeywordString(a_str)) {
 			return true;
 		}
-		if (auto npcRace = GetRace(); npcRace && npcRace->ContainsKeywordString(a_editorID)) {
-			return true;
-		}
-		return false;
+		const auto npcRace = GetRace();
+		return npcRace && npcRace->ContainsKeywordString(a_str);
 	}
 
 	BGSHeadPart** TESNPC::GetBaseOverlays() const
@@ -165,6 +161,11 @@ namespace RE
 		return race;
 	}
 
+	const TESRace* TESNPC::GetRace() const
+	{
+		return race;
+	}
+
 	TESNPC* TESNPC::GetRootFaceNPC()
 	{
 		auto iter = this;
@@ -188,15 +189,22 @@ namespace RE
 		return static_cast<float>(interpolationValue) / static_cast<float>(100.0);
 	}
 
-	bool TESNPC::HasApplicableKeywordString(std::string_view a_editorID)
+	bool TESNPC::HasKeywordByEditorID(std::string_view a_editorID) const
 	{
-		if (HasKeywordString(a_editorID)) {
+		if (BGSKeywordForm::HasKeywordByEditorID(a_editorID)) {
 			return true;
 		}
-		if (const auto npcRace = GetRace(); npcRace && npcRace->HasKeywordString(a_editorID)) {
+		const auto npcRace = GetRace();
+		return npcRace && npcRace->HasKeywordByEditorID(a_editorID);
+	}
+
+	bool TESNPC::HasKeywordByID(FormID a_formID) const
+	{
+		if (BGSKeywordForm::HasKeywordByID(a_formID)) {
 			return true;
 		}
-		return false;
+		const auto npcRace = GetRace();
+		return npcRace && npcRace->HasKeywordByID(a_formID);
 	}
 
 	bool TESNPC::HasOverlays()

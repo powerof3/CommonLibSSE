@@ -654,7 +654,6 @@ namespace RE
 		float                        GetWarmthRating() const;
 		[[nodiscard]] TESObjectARMO* GetWornArmor(BGSBipedObjectForm::BipedObjectSlot a_slot, bool a_noInit = false);
 		[[nodiscard]] TESObjectARMO* GetWornArmor(FormID a_formID, bool a_noInit = false);
-		bool                         HasKeywordString(std::string_view a_formEditorID);
 		bool                         HasLineOfSight(TESObjectREFR* a_ref, bool& a_arg2);
 		bool                         HasOutfitItems(BGSOutfit* a_outfit);
 		bool                         HasPerk(BGSPerk* a_perk) const;
@@ -736,6 +735,12 @@ namespace RE
 		void                         VisitSpells(ForEachSpellVisitor& a_visitor);
 		std::uint8_t                 WhoIsCasting();
 		bool                         WouldBeStealing(const TESObjectREFR* a_target) const;
+
+		// deprecated
+		[[deprecated("Use HasKeywordByEditorID instead")]] bool HasKeywordString(std::string_view a_formEditorID) const
+		{
+			return HasKeywordByEditorID(a_formEditorID);
+		}
 
 		// members
 		REX::TEnumSet<BOOL_BITS, std::uint32_t>            boolBits;                           // 0E0
