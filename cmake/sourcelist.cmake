@@ -118,6 +118,7 @@ set(SOURCES
 	include/RE/B/BGSEquipSlot.h
 	include/RE/B/BGSEquipType.h
 	include/RE/B/BGSExplosion.h
+	include/RE/B/BGSFootIkRaycastInterfaceDB.h
 	include/RE/B/BGSFootstep.h
 	include/RE/B/BGSFootstepEvent.h
 	include/RE/B/BGSFootstepManager.h
@@ -246,6 +247,7 @@ set(SOURCES
 	include/RE/B/BSCubeMapCamera.h
 	include/RE/B/BSCullingJob.h
 	include/RE/B/BSCullingProcess.h
+	include/RE/B/BSCyclicBlendTransitionGenerator.h
 	include/RE/B/BSDirectInputManager.h
 	include/RE/B/BSDismemberSkinInstance.h
 	include/RE/B/BSDistantTreeShaderProperty.h
@@ -255,6 +257,7 @@ set(SOURCES
 	include/RE/B/BSEffectShaderProperty.h
 	include/RE/B/BSExtraData.h
 	include/RE/B/BSFaceGenAnimationData.h
+	include/RE/B/BSFaceGenBaseMorphExtraData.h
 	include/RE/B/BSFaceGenKeyframe.h
 	include/RE/B/BSFaceGenKeyframeMultiple.h
 	include/RE/B/BSFaceGenManager.h
@@ -273,6 +276,7 @@ set(SOURCES
 	include/RE/B/BSGeometryListCullingProcess.h
 	include/RE/B/BSGrassShaderProperty.h
 	include/RE/B/BSHandleRefObject.h
+	include/RE/B/BSIFootIkRaycastInterfaceDB.h
 	include/RE/B/BSIInputDevice.h
 	include/RE/B/BSIMusicTrack.h
 	include/RE/B/BSIMusicType.h
@@ -311,6 +315,7 @@ set(SOURCES
 	include/RE/B/BSLightingShaderMaterialParallaxOcc.h
 	include/RE/B/BSLightingShaderMaterialSnow.h
 	include/RE/B/BSLightingShaderProperty.h
+	include/RE/B/BSLookAtModifier.h
 	include/RE/B/BSMasterParticleSystem.h
 	include/RE/B/BSMaterialObject.h
 	include/RE/B/BSMemStorage.h
@@ -1104,6 +1109,8 @@ set(SOURCES
 	include/RE/H/hkbBehaviorGraphData.h
 	include/RE/H/hkbBehaviorGraphStringData.h
 	include/RE/H/hkbBindable.h
+	include/RE/H/hkbBlenderGenerator.h
+	include/RE/H/hkbBlendingTransitionEffect.h
 	include/RE/H/hkbCharacter.h
 	include/RE/H/hkbCharacterControllerSetup.h
 	include/RE/H/hkbCharacterData.h
@@ -1113,7 +1120,9 @@ set(SOURCES
 	include/RE/H/hkbContext.h
 	include/RE/H/hkbEvent.h
 	include/RE/H/hkbEventBase.h
+	include/RE/H/hkbEventProperty.h
 	include/RE/H/hkbGenerator.h
+	include/RE/H/hkbModifier.h
 	include/RE/H/hkbNode.h
 	include/RE/H/hkbNodeInfo.h
 	include/RE/H/hkbProjectData.h
@@ -1122,6 +1131,7 @@ set(SOURCES
 	include/RE/H/hkbRigidBodySetup.h
 	include/RE/H/hkbShapeSetup.h
 	include/RE/H/hkbStateMachine.h
+	include/RE/H/hkbTransitionEffect.h
 	include/RE/H/hkbVariableBindingSet.h
 	include/RE/H/hkbVariableValueSet.h
 	include/RE/H/hkp3AxisSweep.h
@@ -1435,6 +1445,7 @@ set(SOURCES
 	include/RE/N/NiAnimationKey.h
 	include/RE/N/NiBackToFrontAccumulator.h
 	include/RE/N/NiBillboardNode.h
+	include/RE/N/NiBinaryExtraData.h
 	include/RE/N/NiBinaryStream.h
 	include/RE/N/NiBoneMatrixSetterI.h
 	include/RE/N/NiBooleanExtraData.h
