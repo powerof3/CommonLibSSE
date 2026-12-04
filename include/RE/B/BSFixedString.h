@@ -163,11 +163,17 @@ namespace RE
 
 			[[nodiscard]] inline bool contains(std::basic_string_view<value_type> a_rhs) const
 			{
-				if (a_rhs.length() > length()) {
+				if (a_rhs.empty()) {
+					return true;
+				}
+				const auto len = length();
+				const auto rhsLen = a_rhs.length();
+				if (rhsLen > len) {
 					return false;
 				}
-				for (size_type i = 0; i < length(); ++i) {
-					if (strncmp(&c_str()[i], a_rhs.data(), a_rhs.length()) == 0) {
+				const auto maxStart = len - rhsLen;
+				for (size_type i = 0; i <= maxStart; ++i) {
+					if (strncmp(c_str() + i, a_rhs.data(), rhsLen) == 0) {
 						return true;
 					}
 				}
