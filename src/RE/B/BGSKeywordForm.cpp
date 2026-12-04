@@ -61,6 +61,9 @@ namespace RE
 				}
 			}
 		}
+		if (auto defaultKeyword = GetDefaultKeyword()) {
+			a_callback(defaultKeyword);
+		}
 	}
 
 	std::optional<BGSKeyword*> BGSKeywordForm::GetKeywordAt(std::uint32_t a_idx) const
