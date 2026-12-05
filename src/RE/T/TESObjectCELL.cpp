@@ -220,33 +220,32 @@ namespace RE
 	{
 		return cellFlags.all(Flag::kUseSkyLighting);
 	}
-	bool TESObjectCELL::IsJail() const 
+	bool TESObjectCELL::IsJail() const
 	{
-		if(const auto loc = GetLocation(); loc){
+		if (const auto loc = GetLocation(); loc) {
 			static const auto jail_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypeJail");
 			return jail_keyword && loc->HasKeyword(jail_keyword);
 		}
 		return false;
-
 	}
-	bool TESObjectCELL::IsPlayerHome() const 
+	bool TESObjectCELL::IsPlayerHome() const
 	{
-		if(const auto loc = GetLocation(); loc){
+		if (const auto loc = GetLocation(); loc) {
 			static const auto home_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypePlayerHouse");
 			return home_keyword && loc->HasKeyword(home_keyword);
 		}
 		return false;
 	}
-	std::vector<Actor*> TESObjectCELL::GetAllActorsInCell() 
+	std::vector<Actor*> TESObjectCELL::GetAllActorsInCell()
 	{
 		std::vector<Actor*> result{};
 
-		for (const auto& ref : references){
-			if(!ref){
+		for (const auto& ref : references) {
+			if (!ref) {
 				continue;
 			}
 			auto act = ref->As<Actor>();
-			if(!act){
+			if (!act) {
 				continue;
 			}
 			result.push_back(act);
