@@ -1356,7 +1356,7 @@ namespace RE
 		return func(this, a_caster, a_hasTargetAnim, a_target, a_leftHand);
 	}
 
-	void Actor::RefreshEquippedActorValueCharge(const TESForm* a_object, const ExtraDataList* a_extraList, bool a_isLeft)
+	void Actor::RefreshEquippedActorValueCharge(TESForm* a_object, ExtraDataList* a_extraList, bool a_isLeft)
 	{
 		using func_t = decltype(&Actor::RefreshEquippedActorValueCharge);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(37803, 38752) };
