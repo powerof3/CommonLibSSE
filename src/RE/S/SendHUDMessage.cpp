@@ -1,4 +1,5 @@
 #include "RE/S/SendHUDMessage.h"
+#include "RE/B/BGSMessage.h"
 #include "RE/G/GameSettingCollection.h"
 #include "RE/H/HUDData.h"
 #include "RE/H/HUDMenu.h"
@@ -34,8 +35,10 @@ namespace RE
 			PlayerCharacter::GetSingleton()->PlayPickUpSound(a_object, a_added, false);
 		}
 	}
-	void SendHUDMessage::ShowNotificationFromForm(BGSMessage* a_message, const char* a_soundToPlay, bool a_cancelIfAlreadyQueued) {
-		if(!a_message){
+
+	void SendHUDMessage::ShowNotificationFromForm(BGSMessage* a_message, const char* a_soundToPlay, bool a_cancelIfAlreadyQueued)
+	{
+		if (!a_message) {
 			return;
 		}
 		BSString message {};

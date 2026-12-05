@@ -33,6 +33,23 @@ namespace RE
 		});
 	}
 
+	std::vector<Actor*> TESObjectCELL::GetAllActorsInCell()
+	{
+		std::vector<Actor*> result{};
+
+		for (const auto& ref : references) {
+			if (!ref) {
+				continue;
+			}
+			auto act = ref->As<Actor>();
+			if (!act) {
+				continue;
+			}
+			result.push_back(act);
+		}
+		return result;
+	}
+
 	TESNPC* TESObjectCELL::GetActorOwner()
 	{
 		auto owner = GetOwner();
@@ -148,6 +165,24 @@ namespace RE
 		return cellFlags.all(Flag::kIsInteriorCell);
 	}
 
+	bool TESObjectCELL::IsJail() const
+	{
+		if (const auto loc = GetLocation(); loc) {
+			static const auto jail_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypeJail");
+			return jail_keyword && loc->HasKeyword(jail_keyword);
+		}
+		return false;
+	}
+
+	bool TESObjectCELL::IsPlayerHome() const
+	{
+		if (const auto loc = GetLocation(); loc) {
+			static const auto home_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypePlayerHouse");
+			return home_keyword && loc->HasKeyword(home_keyword);
+		}
+		return false;
+	}
+
 	void TESObjectCELL::SetActorOwner(TESNPC* a_owner)
 	{
 		SetOwner(a_owner);
@@ -219,38 +254,5 @@ namespace RE
 	bool TESObjectCELL::UsesSkyLighting() const
 	{
 		return cellFlags.all(Flag::kUseSkyLighting);
-	}
-	bool TESObjectCELL::IsJail() const 
-	{
-		if(const auto loc = GetLocation(); loc){
-			static const auto jail_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypeJail");
-			return jail_keyword && loc->HasKeyword(jail_keyword);
-		}
-		return false;
-
-	}
-	bool TESObjectCELL::IsPlayerHome() const 
-	{
-		if(const auto loc = GetLocation(); loc){
-			static const auto home_keyword = TESForm::LookupByEditorID<BGSKeyword>("LocTypePlayerHouse");
-			return home_keyword && loc->HasKeyword(home_keyword);
-		}
-		return false;
-	}
-	std::vector<Actor*> TESObjectCELL::GetAllActorsInCell() 
-	{
-		std::vector<Actor*> result{};
-
-		for (const auto& ref : references){
-			if(!ref){
-				continue;
-			}
-			auto act = ref->As<Actor>();
-			if(!act){
-				continue;
-			}
-			result.push_back(act);
-		}
-		return result;
 	}
 }

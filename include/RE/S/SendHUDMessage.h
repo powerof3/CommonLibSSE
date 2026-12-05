@@ -1,8 +1,8 @@
 #pragma once
 
-#include "RE/B/BGSMessage.h"
 namespace RE
 {
+	class BGSMessage;
 	class TESBoundObject;
 
 	namespace SendHUDMessage
