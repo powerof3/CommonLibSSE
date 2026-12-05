@@ -674,17 +674,8 @@ namespace RE
 		if (const auto keyword = TESForm::LookupByEditorID<BGSKeyword>(a_editorID)) {
 			return HasKeyword(keyword);
 		}
-		if (const auto actor = As<Actor>()) {
-			if (auto actorbase = actor->GetActorBase()) {
-				return actorbase->HasKeywordByEditorID(a_editorID);
-			}
-		}
-		if (auto base = GetObjectReference()) {
-			if (auto keywordForm = base->As<BGSKeywordForm>()) {
-				return keywordForm->HasKeywordByEditorID(a_editorID);
-			}
-		}
-		return false;
+		const auto base = GetObjectReference();
+		return base && base->HasKeywordByEditorID(a_editorID);
 	}
 
 	bool TESObjectREFR::HasKeywordByID(FormID a_formID) const

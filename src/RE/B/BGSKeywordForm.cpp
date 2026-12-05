@@ -41,15 +41,9 @@ namespace RE
 
 	bool BGSKeywordForm::ContainsKeywordString(std::string_view a_str) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->formEditorID.contains(a_str)) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID.contains(a_str);
+		}) != nullptr;
 	}
 
 	void BGSKeywordForm::ForEachKeyword(const std::function<BSContainer::ForEachResult(BGSKeyword*)>& a_callback) const
@@ -92,30 +86,18 @@ namespace RE
 		return numKeywords;
 	}
 
-	bool BGSKeywordForm::HasKeywordByEditorID(std::string_view a_editorID) const
+	bool BGSKeywordForm::HasKeywordID(FormID a_formID) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->formEditorID == a_editorID) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->GetFormID() == a_formID;
+		}) != nullptr;
 	}
 
-	bool BGSKeywordForm::HasKeywordByID(FormID a_formID) const
+	bool BGSKeywordForm::HasKeywordString(std::string_view a_editorID) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->GetFormID() == a_formID) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID == a_editorID;
+		}) != nullptr;
 	}
 
 	bool BGSKeywordForm::RemoveKeyword(std::uint32_t a_index)

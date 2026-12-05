@@ -1,5 +1,7 @@
 #include "RE/T/TESNPC.h"
 
+#include "RE/T/TESRace.h"
+
 namespace RE
 {
 	TESNPC::HeadRelatedData::HeadRelatedData() :
@@ -52,15 +54,6 @@ namespace RE
 		using func_t = decltype(&TESNPC::ChangeHeadPart);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(24246, 24750) };
 		return func(this, a_target);
-	}
-
-	bool TESNPC::ContainsKeywordString(std::string_view a_str) const
-	{
-		if (BGSKeywordForm::ContainsKeywordString(a_str)) {
-			return true;
-		}
-		const auto npcRace = GetRace();
-		return npcRace && npcRace->ContainsKeywordString(a_str);
 	}
 
 	BGSHeadPart** TESNPC::GetBaseOverlays() const
@@ -187,24 +180,6 @@ namespace RE
 	float TESNPC::Layer::GetInterpolationValue() const
 	{
 		return static_cast<float>(interpolationValue) / static_cast<float>(100.0);
-	}
-
-	bool TESNPC::HasKeywordByEditorID(std::string_view a_editorID) const
-	{
-		if (BGSKeywordForm::HasKeywordByEditorID(a_editorID)) {
-			return true;
-		}
-		const auto npcRace = GetRace();
-		return npcRace && npcRace->HasKeywordByEditorID(a_editorID);
-	}
-
-	bool TESNPC::HasKeywordByID(FormID a_formID) const
-	{
-		if (BGSKeywordForm::HasKeywordByID(a_formID)) {
-			return true;
-		}
-		const auto npcRace = GetRace();
-		return npcRace && npcRace->HasKeywordByID(a_formID);
 	}
 
 	bool TESNPC::HasOverlays()

@@ -304,11 +304,39 @@ namespace RE
 
 		[[nodiscard]] const char* GetName() const;
 		[[nodiscard]] float       GetWeight() const;
-		[[nodiscard]] bool        HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const;
-		[[nodiscard]] bool        HasKeywordInList(BGSListForm* a_keywordList, bool a_matchAll) const;
-		[[nodiscard]] bool        HasVMAD() const;
-		[[nodiscard]] bool        HasWorldModel() const noexcept;
-		void                      InitItem() { InitItemImpl(); }
+
+		[[nodiscard]] bool HasAnyKeyword(const std::function<bool(const BGSKeyword*)>& a_callback) const;
+		[[nodiscard]] bool HasKeywordByEditorID(std::string_view a_editorID) const;
+		[[nodiscard]] bool HasKeywordByID(FormID a_formID) const;
+		[[nodiscard]] bool HasKeywordContaining(std::string_view a_str) const;
+		[[nodiscard]] bool HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const;
+		[[nodiscard]] bool HasKeywordInList(BGSListForm* a_keywordList, bool a_matchAll) const;
+
+		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
+			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
+		[[nodiscard]] bool HasAnyKeywordByEditorID(R&& a_editorIDs) const
+		{
+			return HasAnyKeyword([&](const auto& a_keyword) {
+				return std::ranges::any_of(a_editorIDs, [&](const auto& a_editorID) {
+					return a_keyword->formEditorID == static_cast<std::string_view>(a_editorID);
+				});
+			});
+		}
+
+		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
+			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
+		[[nodiscard]] bool HasAnyKeywordContaining(R&& a_strs) const
+		{
+			return HasAnyKeyword([&](const auto& a_keyword) {
+				return std::ranges::any_of(a_strs, [&](const auto& a_str) {
+					return a_keyword->formEditorID.contains(static_cast<std::string_view>(a_str));
+				});
+			});
+		}
+
+		[[nodiscard]] bool HasVMAD() const;
+		[[nodiscard]] bool HasWorldModel() const noexcept;
+		void               InitItem() { InitItemImpl(); }
 
 		[[nodiscard]] bool Is(FormType a_type) const noexcept { return GetFormType() == a_type; }
 

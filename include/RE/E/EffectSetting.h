@@ -143,7 +143,7 @@ namespace RE
 		[[nodiscard]] bool                   IsHostile() const noexcept { return data.flags.all(EffectSettingData::Flag::kHostile); }
 
 		// deprecated
-		[[nodiscard, deprecated("Use HasKeywordByEditorID instead")]] bool HasKeyword(std::string_view a_editorID) const { return HasKeywordByEditorID(a_editorID); }
+		[[nodiscard, deprecated("Use HasKeywordString instead")]] bool HasKeyword(std::string_view a_editorID) const { return HasKeywordString(a_editorID); }
 
 		// members
 		FilterValidation_t*          filterValidationFunction;   // 058
