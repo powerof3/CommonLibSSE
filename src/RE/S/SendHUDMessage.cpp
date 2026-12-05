@@ -41,10 +41,9 @@ namespace RE
 		if (!a_message) {
 			return;
 		}
-		BSString message {};
+		BSString message{};
 		a_message->GetDescription(message, a_message);
 		ShowHUDMessage(message.c_str(), a_soundToPlay, a_cancelIfAlreadyQueued);
-		
 	}
 
 	void SendHUDMessage::SetHUDMode(const char* a_mode, bool a_push)

@@ -102,7 +102,7 @@ namespace RE
 		case MagicSystem::SpellType::kLesserPower:
 		case MagicSystem::SpellType::kPower:
 			break;
-			default:
+		default:
 			return false;
 		}
 
@@ -113,7 +113,7 @@ namespace RE
 		case ActorValue::kIllusion:
 		case ActorValue::kRestoration:
 			return true;
-			default: 
+		default:
 			return false;
 		}
 	}
