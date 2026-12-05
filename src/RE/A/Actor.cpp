@@ -49,7 +49,7 @@ namespace RE
 	{
 		return LookupReferenceByHandle(a_refHandle, a_refrOut);
 	}
-	
+
 	bool Actor::AddAnimationGraphEventSink(BSTEventSink<BSAnimationGraphEvent>* a_sink) const
 	{
 		BSAnimationGraphManagerPtr graphManager;
