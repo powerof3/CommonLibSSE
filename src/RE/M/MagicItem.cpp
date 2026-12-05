@@ -86,32 +86,27 @@ namespace RE
 		return func(this);
 	}
 
-	void MagicItem::Traverse(MagicItemTraversalFunctor& a_visitor) const
+	bool MagicItem::IsSelfTargeted() const
 	{
-		using func_t = decltype(&MagicItem::Traverse);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(11222, 11341) };
-		return func(this, a_visitor);
+		return GetDelivery() == MagicSystem::Delivery::kSelf;
 	}
-	[[nodiscard]] bool MagicItem::IsSpellPlayable() const
-	{
-		using st = MagicSystem::SpellType;
-		const auto type = GetSpellType();
-		const auto skill = GetAssociatedSkill();
 
-		switch (type) {
-		case st::kStaffEnchantment:
-		case st::kScroll:
-		case st::kSpell:
-		case st::kLeveledSpell:
-		case st::kVoicePower:
-		case st::kLesserPower:
-		case st::kPower:
+	bool MagicItem::IsSpellPlayable() const
+	{
+		switch (GetSpellType()) {
+		case MagicSystem::SpellType::kStaffEnchantment:
+		case MagicSystem::SpellType::kScroll:
+		case MagicSystem::SpellType::kSpell:
+		case MagicSystem::SpellType::kLeveledSpell:
+		case MagicSystem::SpellType::kVoicePower:
+		case MagicSystem::SpellType::kLesserPower:
+		case MagicSystem::SpellType::kPower:
 			break;
 		default:
 			return false;
 		}
 
-		switch (skill) {
+		switch (GetAssociatedSkill()) {
 		case ActorValue::kAlteration:
 		case ActorValue::kConjuration:
 		case ActorValue::kDestruction:
@@ -123,8 +118,10 @@ namespace RE
 		}
 	}
 
-	[[nodiscard]] bool MagicItem::IsSelfTargeted() const
+	void MagicItem::Traverse(MagicItemTraversalFunctor& a_visitor) const
 	{
-		return GetDelivery() == MagicSystem::Delivery::kSelf;
+		using func_t = decltype(&MagicItem::Traverse);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(11222, 11341) };
+		return func(this, a_visitor);
 	}
 }

@@ -199,6 +199,7 @@ namespace RE
 		EXTERIOR_DATA* GetCoordinates();
 		TESFaction*    GetFactionOwner();
 
+		std::vector<Actor*> GetAllActorsInCell();
 		TESObjectLAND*      GetLand() const;
 		INTERIOR_DATA*      GetLighting();
 		BGSLocation*        GetLocation() const;
@@ -210,6 +211,8 @@ namespace RE
 		bool                IsAttached() const;
 		bool                IsExteriorCell() const;
 		bool                IsInteriorCell() const;
+		bool                IsJail() const;
+		bool                IsPlayerHome() const;
 		void                SetActorOwner(TESNPC* a_owner);
 		void                SetFactionOwner(TESFaction* a_owner);
 		void                SetFogColor(Color a_near, Color a_far);
@@ -219,9 +222,6 @@ namespace RE
 		void                SetOwner(TESForm* a_owner);
 		void                SetPublic(bool a_public);
 		bool                UsesSkyLighting() const;
-		bool                IsJail() const;
-		bool                IsPlayerHome() const;
-		std::vector<Actor*> GetAllActorsInCell();
 
 		// members
 		mutable BSSpinLock                                   grassCreateLock;   // 030
