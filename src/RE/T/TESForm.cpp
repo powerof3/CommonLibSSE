@@ -8,7 +8,9 @@
 #include "RE/T/TESFullName.h"
 #include "RE/T/TESGlobal.h"
 #include "RE/T/TESModel.h"
+#include "RE/T/TESNPC.h"
 #include "RE/T/TESObjectREFR.h"
+#include "RE/T/TESRace.h"
 #include "RE/V/VirtualMachine.h"
 
 namespace RE
@@ -56,6 +58,49 @@ namespace RE
 		} else {
 			return -1.0F;
 		}
+	}
+
+	bool TESForm::HasAnyKeyword(const std::function<bool(const BGSKeyword*)>& a_callback) const
+	{
+		const auto has_any_keyword = [&](const BGSKeywordForm* a_keywordForm) {
+			return a_keywordForm && a_keywordForm->FindKeyword(a_callback) != nullptr;
+		};
+
+		const TESForm* base = this;
+		if (const auto ref = AsReference()) {
+			base = ref->GetObjectReference();
+			if (!base) {
+				return false;
+			}
+		}
+
+		if (base->Is(FormType::NPC)) {
+			const auto npc = static_cast<const TESNPC*>(base);
+			return has_any_keyword(npc) || has_any_keyword(npc->GetRace());
+		}
+
+		return has_any_keyword(base->As<BGSKeywordForm>());
+	}
+
+	bool TESForm::HasKeywordByEditorID(std::string_view a_editorID) const
+	{
+		return HasAnyKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID == a_editorID;
+		});
+	}
+
+	bool TESForm::HasKeywordByID(FormID a_formID) const
+	{
+		return HasAnyKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->GetFormID() == a_formID;
+		});
+	}
+
+	bool TESForm::HasKeywordContaining(std::string_view a_str) const
+	{
+		return HasAnyKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID.contains(a_str);
+		});
 	}
 
 	bool TESForm::HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const

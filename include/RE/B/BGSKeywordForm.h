@@ -6,8 +6,6 @@
 
 namespace RE
 {
-	class BGSKeyword;
-
 	class BGSKeywordForm : public BaseFormComponent
 	{
 	public:
@@ -32,30 +30,26 @@ namespace RE
 		[[nodiscard]] std::optional<BGSKeyword*>   GetKeywordAt(std::uint32_t a_idx) const;
 		[[nodiscard]] std::optional<std::uint32_t> GetKeywordIndex(BGSKeyword* a_keyword) const;
 		[[nodiscard]] std::uint32_t                GetNumKeywords() const;
-		[[nodiscard]] bool                         HasKeywordByEditorID(std::string_view a_editorID) const;
-		[[nodiscard]] bool                         HasKeywordByID(FormID a_formID) const;
+		[[nodiscard]] bool                         HasKeywordID(FormID a_formID) const;
+		[[nodiscard]] bool                         HasKeywordString(std::string_view a_editorID) const;
 		bool                                       RemoveKeyword(std::uint32_t a_index);
 		bool                                       RemoveKeyword(BGSKeyword* a_keyword);
 		bool                                       RemoveKeywords(const std::vector<BGSKeyword*>& a_keywords);
 
-		template <std::ranges::forward_range R = std::initializer_list<std::string_view>>
-			requires std::convertible_to<std::ranges::range_reference_t<R>, std::string_view>
-		[[nodiscard]] bool HasAnyKeywordByEditorID(R&& a_editorIDs) const
+		template <class F>
+			requires std::predicate<F&, const BGSKeyword*>
+		[[nodiscard]] BGSKeyword* FindKeyword(F&& a_pred) const
 		{
-			bool result = false;
-			ForEachKeyword([&](const BGSKeyword* a_keyword) {
-				if (std::ranges::any_of(a_editorIDs, [&](const auto& editorID) { return a_keyword->formEditorID == static_cast<std::string_view>(editorID); })) {
-					result = true;
+			BGSKeyword* foundKeyword = nullptr;
+			ForEachKeyword([&](BGSKeyword* a_keyword) {
+				if (a_pred(a_keyword)) {
+					foundKeyword = a_keyword;
 					return BSContainer::ForEachResult::kStop;
 				}
 				return BSContainer::ForEachResult::kContinue;
 			});
-			return result;
+			return foundKeyword;
 		}
-
-		// deprecated
-		[[nodiscard, deprecated("Use HasKeywordByID instead")]] bool       HasKeywordID(FormID a_formID) const { return HasKeywordByID(a_formID); }
-		[[nodiscard, deprecated("Use HasKeywordByEditorID instead")]] bool HasKeywordString(std::string_view a_editorID) const { return HasKeywordByEditorID(a_editorID); }
 
 		// members
 		BGSKeyword**  keywords;     // 08 - KWDA
