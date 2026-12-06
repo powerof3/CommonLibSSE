@@ -40,15 +40,17 @@ namespace RE
 			requires std::predicate<F&, const BGSKeyword*>
 		[[nodiscard]] BGSKeyword* FindKeyword(F&& a_pred) const
 		{
-			BGSKeyword* foundKeyword = nullptr;
-			ForEachKeyword([&](BGSKeyword* a_keyword) {
-				if (a_pred(a_keyword)) {
-					foundKeyword = a_keyword;
-					return BSContainer::ForEachResult::kStop;
+			if (keywords) {
+				for (std::uint32_t idx = 0; idx < numKeywords; ++idx) {
+					if (const auto keyword = keywords[idx]; keyword && a_pred(keyword)) {
+						return keyword;
+					}
 				}
-				return BSContainer::ForEachResult::kContinue;
-			});
-			return foundKeyword;
+			}
+			if (const auto defaultKeyword = GetDefaultKeyword(); defaultKeyword && a_pred(defaultKeyword)) {
+				return defaultKeyword;
+			}
+			return nullptr;
 		}
 
 		// members
