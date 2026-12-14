@@ -124,6 +124,8 @@ namespace RE
 		[[nodiscard]] bool                   HasEffect(EffectArchetype a_archetype);
 		[[nodiscard]] bool                   IsHostile() const;
 		[[nodiscard]] bool                   IsPermanent() const;
+		[[nodiscard]] bool                   IsSelfTargeted() const;
+		[[nodiscard]] bool                   IsSpellPlayable() const;
 		void                                 Traverse(MagicItemTraversalFunctor& a_visitor) const;
 
 		// members

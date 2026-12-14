@@ -669,13 +669,27 @@ namespace RE
 		return HasKeywordHelper(a_keyword);
 	}
 
+	bool TESObjectREFR::HasKeywordByEditorID(std::string_view a_editorID) const
+	{
+		if (const auto keyword = TESForm::LookupByEditorID<BGSKeyword>(a_editorID)) {
+			return HasKeyword(keyword);
+		}
+		const auto base = GetObjectReference();
+		return base && base->HasKeywordByEditorID(a_editorID);
+	}
+
+	bool TESObjectREFR::HasKeywordByID(FormID a_formID) const
+	{
+		const auto keyword = TESForm::LookupByID<BGSKeyword>(a_formID);
+		return keyword && HasKeyword(keyword);
+	}
+
 	bool TESObjectREFR::HasKeywordInArray(const std::vector<BGSKeyword*>& a_keywords, bool a_matchAll) const
 	{
 		bool hasKeyword = false;
 
 		for (const auto& keyword : a_keywords) {
-			hasKeyword = keyword && HasKeyword(keyword);
-			if ((a_matchAll && !hasKeyword) || hasKeyword) {
+			if (hasKeyword = keyword && HasKeyword(keyword); hasKeyword != a_matchAll) {
 				break;
 			}
 		}
@@ -693,8 +707,7 @@ namespace RE
 
 		a_keywordList->ForEachForm([&](TESForm* a_form) {
 			const auto keyword = a_form->As<BGSKeyword>();
-			hasKeyword = keyword && HasKeyword(keyword);
-			if ((a_matchAll && !hasKeyword) || hasKeyword) {
+			if (hasKeyword = keyword && HasKeyword(keyword); hasKeyword != a_matchAll) {
 				return BSContainer::ForEachResult::kStop;
 			}
 			return BSContainer::ForEachResult::kContinue;

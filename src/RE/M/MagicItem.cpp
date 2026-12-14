@@ -1,4 +1,5 @@
 #include "RE/M/MagicItem.h"
+#include "RE/M/MagicSystem.h"
 
 namespace RE
 {
@@ -83,6 +84,38 @@ namespace RE
 		using func_t = decltype(&MagicItem::IsPermanent);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(11183, 11290) };
 		return func(this);
+	}
+
+	bool MagicItem::IsSelfTargeted() const
+	{
+		return GetDelivery() == MagicSystem::Delivery::kSelf;
+	}
+
+	bool MagicItem::IsSpellPlayable() const
+	{
+		switch (GetSpellType()) {
+		case MagicSystem::SpellType::kStaffEnchantment:
+		case MagicSystem::SpellType::kScroll:
+		case MagicSystem::SpellType::kSpell:
+		case MagicSystem::SpellType::kLeveledSpell:
+		case MagicSystem::SpellType::kVoicePower:
+		case MagicSystem::SpellType::kLesserPower:
+		case MagicSystem::SpellType::kPower:
+			break;
+		default:
+			return false;
+		}
+
+		switch (GetAssociatedSkill()) {
+		case ActorValue::kAlteration:
+		case ActorValue::kConjuration:
+		case ActorValue::kDestruction:
+		case ActorValue::kIllusion:
+		case ActorValue::kRestoration:
+			return true;
+		default:
+			return false;
+		}
 	}
 
 	void MagicItem::Traverse(MagicItemTraversalFunctor& a_visitor) const

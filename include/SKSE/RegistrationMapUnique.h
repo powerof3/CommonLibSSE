@@ -127,8 +127,8 @@ namespace SKSE
 					auto       task = GetTaskInterface();
 					assert(task);
 					if (task) {
-						task->AddTask([a_target, a_callback, args, this]() mutable {
-							SendEvent_Tuple(a_target, a_callback, std::move(args), index_sequence_for_tuple<decltype(args)>{});
+						task->AddTask([target = RE::NiPointer<RE::TESObjectREFR>(a_target), a_callback, args, this]() mutable {
+							SendEvent_Tuple(target.get(), a_callback, std::move(args), index_sequence_for_tuple<decltype(args)>{});
 						});
 					}
 				}
@@ -184,8 +184,8 @@ namespace SKSE
 				{
 					auto task = GetTaskInterface();
 					assert(task);
-					task->AddTask([a_target, a_callback, this]() {
-						SendEvent(a_target, std::move(a_callback));
+					task->AddTask([target = RE::NiPointer<RE::TESObjectREFR>(a_target), a_callback, this]() {
+						SendEvent(target.get(), std::move(a_callback));
 					});
 				}
 			};

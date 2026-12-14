@@ -39,20 +39,14 @@ namespace RE
 		return true;
 	}
 
-	bool BGSKeywordForm::ContainsKeywordString(std::string_view a_editorID) const
+	bool BGSKeywordForm::ContainsKeywordString(std::string_view a_str) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->formEditorID.contains(a_editorID)) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID.contains(a_str);
+		}) != nullptr;
 	}
 
-	void BGSKeywordForm::ForEachKeyword(std::function<BSContainer::ForEachResult(BGSKeyword*)> a_callback) const
+	void BGSKeywordForm::ForEachKeyword(const std::function<BSContainer::ForEachResult(BGSKeyword*)>& a_callback) const
 	{
 		if (keywords) {
 			for (std::uint32_t idx = 0; idx < numKeywords; ++idx) {
@@ -60,6 +54,9 @@ namespace RE
 					return;
 				}
 			}
+		}
+		if (auto defaultKeyword = GetDefaultKeyword()) {
+			a_callback(defaultKeyword);
 		}
 	}
 
@@ -91,28 +88,16 @@ namespace RE
 
 	bool BGSKeywordForm::HasKeywordID(FormID a_formID) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->GetFormID() == a_formID) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->GetFormID() == a_formID;
+		}) != nullptr;
 	}
 
 	bool BGSKeywordForm::HasKeywordString(std::string_view a_editorID) const
 	{
-		bool result = false;
-		ForEachKeyword([&](const BGSKeyword* a_keyword) {
-			if (a_keyword->formEditorID == a_editorID) {
-				result = true;
-				return BSContainer::ForEachResult::kStop;
-			}
-			return BSContainer::ForEachResult::kContinue;
-		});
-		return result;
+		return FindKeyword([&](const BGSKeyword* a_keyword) {
+			return a_keyword->formEditorID == a_editorID;
+		}) != nullptr;
 	}
 
 	bool BGSKeywordForm::RemoveKeyword(std::uint32_t a_index)

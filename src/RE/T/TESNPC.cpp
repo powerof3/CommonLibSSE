@@ -56,17 +56,6 @@ namespace RE
 		return func(this, a_target);
 	}
 
-	bool TESNPC::ContainsKeyword(std::string_view a_editorID)
-	{
-		if (ContainsKeywordString(a_editorID)) {
-			return true;
-		}
-		if (auto npcRace = GetRace(); npcRace && npcRace->ContainsKeywordString(a_editorID)) {
-			return true;
-		}
-		return false;
-	}
-
 	BGSHeadPart** TESNPC::GetBaseOverlays() const
 	{
 		using func_t = decltype(&TESNPC::GetBaseOverlays);
@@ -165,6 +154,11 @@ namespace RE
 		return race;
 	}
 
+	const TESRace* TESNPC::GetRace() const
+	{
+		return race;
+	}
+
 	TESNPC* TESNPC::GetRootFaceNPC()
 	{
 		auto iter = this;
@@ -186,17 +180,6 @@ namespace RE
 	float TESNPC::Layer::GetInterpolationValue() const
 	{
 		return static_cast<float>(interpolationValue) / static_cast<float>(100.0);
-	}
-
-	bool TESNPC::HasApplicableKeywordString(std::string_view a_editorID)
-	{
-		if (HasKeywordString(a_editorID)) {
-			return true;
-		}
-		if (const auto npcRace = GetRace(); npcRace && npcRace->HasKeywordString(a_editorID)) {
-			return true;
-		}
-		return false;
 	}
 
 	bool TESNPC::HasOverlays()

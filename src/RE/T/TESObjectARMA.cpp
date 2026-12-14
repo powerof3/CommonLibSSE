@@ -10,39 +10,11 @@
 
 namespace RE
 {
-	bool HasArmorRace(const TESRace* a_sourceRace, const TESRace* a_targetRace)
-	{
-		if (a_sourceRace == a_targetRace) {
-			return true;
-		}
-
-		// Check if this race inherits the source race
-		TESRace* armorRace = a_sourceRace->armorParentRace;
-		while (armorRace) {
-			if (armorRace == a_targetRace) {
-				return true;
-			}
-			armorRace = armorRace->armorParentRace;
-		}
-
-		return false;
-	}
-
 	bool TESObjectARMA::IsValidRace(TESRace* a_sourceRace) const
 	{
-		// Found race is the race this armor is designed for, or inherits a race this armor is designed for
-		if (HasArmorRace(a_sourceRace, race)) {
-			return true;
-		}
-
-		for (auto& targetRace : additionalRaces) {
-			// Source race is a found race, or inherits one of the found races
-			if (HasArmorRace(a_sourceRace, targetRace)) {
-				return true;
-			}
-		}
-
-		return false;
+		using func_t = decltype(&TESObjectARMA::IsValidRace);
+		static REL::Relocation<func_t> func{ RELOCATION_ID(17359, 17757) };
+		return func(this, a_sourceRace);
 	}
 
 	void TESObjectARMA::GetNodeName(char* a_dstBuff, const TESObjectREFR* a_refr, const TESObjectARMO* a_armor, float a_weightOverride)
