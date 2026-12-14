@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSAtomic.h"
 #include "RE/B/BSFixedString.h"
 #include "RE/D/DialogueItem.h"
 #include "RE/F/FormTypes.h"
