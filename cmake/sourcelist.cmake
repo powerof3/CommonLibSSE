@@ -495,6 +495,7 @@ set(SOURCES
 	include/RE/B/ButtonEvent.h
 	include/RE/B/bhkAction.h
 	include/RE/B/bhkBackfaceContactListener.h
+	include/RE/B/bhkBlendCollisionObject.h
 	include/RE/B/bhkCachingShapePhantom.h
 	include/RE/B/bhkCharProxyController.h
 	include/RE/B/bhkCharRigidBodyController.h
@@ -513,6 +514,7 @@ set(SOURCES
 	include/RE/B/bhkCollisionObject.h
 	include/RE/B/bhkCompressedMeshShape.h
 	include/RE/B/bhkCompressedMeshShapeData.h
+	include/RE/B/bhkConstraint.h
 	include/RE/B/bhkContactListener.h
 	include/RE/B/bhkEntity.h
 	include/RE/B/bhkEntityListener.h
@@ -563,6 +565,8 @@ set(SOURCES
 	include/RE/C/CombatBehaviorAccessors.h
 	include/RE/C/CombatBehaviorAction.h
 	include/RE/C/CombatBehaviorAdvance.h
+	include/RE/C/CombatBehaviorAttackFromCover.h
+	include/RE/C/CombatBehaviorAttackLow.h
 	include/RE/C/CombatBehaviorContextMelee.h
 	include/RE/C/CombatBehaviorController.h
 	include/RE/C/CombatBehaviorStack.h
