@@ -747,7 +747,6 @@ namespace RE
 		void                         StopMoving(float a_delta);
 		void                         SwitchRace(TESRace* a_race, bool a_player);
 		void                         TrespassAlarm(TESObjectREFR* a_ref, TESForm* a_ownership, std::int32_t a_crime);
-		void                         TryStagger(float a_staggerMult, Actor* a_attacker);
 		void                         Update3DModel();
 		void                         UpdateArmorAbility(TESForm* a_armor, ExtraDataList* a_extraData);
 		void                         UpdateAwakeSound(NiAVObject* a_obj3D);

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "RE/B/BSAtomic.h"
 #include "RE/B/BSFixedString.h"
 #include "RE/D/DialogueItem.h"
 #include "RE/F/FormTypes.h"
@@ -152,9 +153,8 @@ namespace RE
 #ifndef SKYRIM_SUPPORT_AE
 		std::uint32_t pad44;  // 44
 #else
-		std::uint32_t unk44;  // 44
-		std::uint32_t unk48;  // 48
-		std::uint32_t pad4C;  // 4C
+		mutable BSSpinLock lock;   // 44 - guards the speaker lookup
+		std::uint32_t      pad4C;  // 4C
 #endif
 	};
 #ifndef SKYRIM_SUPPORT_AE

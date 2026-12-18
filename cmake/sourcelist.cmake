@@ -119,6 +119,7 @@ set(SOURCES
 	include/RE/B/BGSEquipSlot.h
 	include/RE/B/BGSEquipType.h
 	include/RE/B/BGSExplosion.h
+	include/RE/B/BGSFootIkRaycastInterfaceDB.h
 	include/RE/B/BGSFootstep.h
 	include/RE/B/BGSFootstepEvent.h
 	include/RE/B/BGSFootstepManager.h
@@ -220,6 +221,7 @@ set(SOURCES
 	include/RE/B/BGSVoiceType.h
 	include/RE/B/BGSVolumetricLighting.h
 	include/RE/B/BGSWorldLocation.h
+	include/RE/B/BGSZoneTargetListener.h
 	include/RE/B/BSAnimNote.h
 	include/RE/B/BSAnimNoteListener.h
 	include/RE/B/BSAnimationGraphChannel.h
@@ -246,6 +248,7 @@ set(SOURCES
 	include/RE/B/BSCubeMapCamera.h
 	include/RE/B/BSCullingJob.h
 	include/RE/B/BSCullingProcess.h
+	include/RE/B/BSCyclicBlendTransitionGenerator.h
 	include/RE/B/BSDirectInputManager.h
 	include/RE/B/BSDismemberSkinInstance.h
 	include/RE/B/BSDistantTreeShaderProperty.h
@@ -255,6 +258,7 @@ set(SOURCES
 	include/RE/B/BSEffectShaderProperty.h
 	include/RE/B/BSExtraData.h
 	include/RE/B/BSFaceGenAnimationData.h
+	include/RE/B/BSFaceGenBaseMorphExtraData.h
 	include/RE/B/BSFaceGenKeyframe.h
 	include/RE/B/BSFaceGenKeyframeMultiple.h
 	include/RE/B/BSFaceGenManager.h
@@ -273,6 +277,7 @@ set(SOURCES
 	include/RE/B/BSGeometryListCullingProcess.h
 	include/RE/B/BSGrassShaderProperty.h
 	include/RE/B/BSHandleRefObject.h
+	include/RE/B/BSIFootIkRaycastInterfaceDB.h
 	include/RE/B/BSIInputDevice.h
 	include/RE/B/BSIMusicTrack.h
 	include/RE/B/BSIMusicType.h
@@ -311,6 +316,7 @@ set(SOURCES
 	include/RE/B/BSLightingShaderMaterialParallaxOcc.h
 	include/RE/B/BSLightingShaderMaterialSnow.h
 	include/RE/B/BSLightingShaderProperty.h
+	include/RE/B/BSLookAtModifier.h
 	include/RE/B/BSMasterParticleSystem.h
 	include/RE/B/BSMaterialObject.h
 	include/RE/B/BSMemStorage.h
@@ -426,6 +432,7 @@ set(SOURCES
 	include/RE/B/BSTask.h
 	include/RE/B/BSTaskManager.h
 	include/RE/B/BSTaskManagerWaitAction.h
+	include/RE/B/BSTasklet.h
 	include/RE/B/BSTaskletData.h
 	include/RE/B/BSTaskletGroup.h
 	include/RE/B/BSTaskletGroupData.h
@@ -488,6 +495,7 @@ set(SOURCES
 	include/RE/B/ButtonEvent.h
 	include/RE/B/bhkAction.h
 	include/RE/B/bhkBackfaceContactListener.h
+	include/RE/B/bhkBlendCollisionObject.h
 	include/RE/B/bhkCachingShapePhantom.h
 	include/RE/B/bhkCharProxyController.h
 	include/RE/B/bhkCharRigidBodyController.h
@@ -506,26 +514,34 @@ set(SOURCES
 	include/RE/B/bhkCollisionObject.h
 	include/RE/B/bhkCompressedMeshShape.h
 	include/RE/B/bhkCompressedMeshShapeData.h
+	include/RE/B/bhkConstraint.h
 	include/RE/B/bhkContactListener.h
 	include/RE/B/bhkEntity.h
 	include/RE/B/bhkEntityListener.h
+	include/RE/B/bhkGroupConstraint.h
 	include/RE/B/bhkListShape.h
+	include/RE/B/bhkMalleableConstraint.h
 	include/RE/B/bhkMeshMaterial.h
 	include/RE/B/bhkMouseSpringAction.h
 	include/RE/B/bhkNiCollisionObject.h
 	include/RE/B/bhkPCollisionObject.h
 	include/RE/B/bhkPhantom.h
 	include/RE/B/bhkPickData.h
+	include/RE/B/bhkRagdollConstraint.h
 	include/RE/B/bhkRefObject.h
 	include/RE/B/bhkRigidBody.h
+	include/RE/B/bhkRigidBodyCinfo.h
 	include/RE/B/bhkRigidBodyT.h
 	include/RE/B/bhkSPCollisionObject.h
 	include/RE/B/bhkSerializable.h
 	include/RE/B/bhkShape.h
 	include/RE/B/bhkShapeCollection.h
 	include/RE/B/bhkShapePhantom.h
+	include/RE/B/bhkSimpleShapePhantom.h
+	include/RE/B/bhkTTNode.h
 	include/RE/B/bhkTelekinesisListener.h
 	include/RE/B/bhkThreadMemorySource.h
+	include/RE/B/bhkTrapListener.h
 	include/RE/B/bhkUnaryAction.h
 	include/RE/B/bhkWorld.h
 	include/RE/B/bhkWorldCinfo.h
@@ -537,6 +553,7 @@ set(SOURCES
 	include/RE/C/Calendar.h
 	include/RE/C/CalmEffect.h
 	include/RE/C/CellLoaderTask.h
+	include/RE/C/CellMopp.h
 	include/RE/C/ChainExplosion.h
 	include/RE/C/CharEvent.h
 	include/RE/C/Character.h
@@ -553,6 +570,8 @@ set(SOURCES
 	include/RE/C/CombatBehaviorAccessors.h
 	include/RE/C/CombatBehaviorAction.h
 	include/RE/C/CombatBehaviorAdvance.h
+	include/RE/C/CombatBehaviorAttackFromCover.h
+	include/RE/C/CombatBehaviorAttackLow.h
 	include/RE/C/CombatBehaviorContextMelee.h
 	include/RE/C/CombatBehaviorController.h
 	include/RE/C/CombatBehaviorStack.h
@@ -1056,15 +1075,23 @@ set(SOURCES
 	include/RE/H/HorseCameraState.h
 	include/RE/H/hkAabb.h
 	include/RE/H/hkArray.h
+	include/RE/H/hkBallAndSocketConstraintCinfo.h
 	include/RE/H/hkBaseObject.h
 	include/RE/H/hkBaseTypes.h
+	include/RE/H/hkBitField.h
+	include/RE/H/hkConstraintCinfo.h
 	include/RE/H/hkContactPoint.h
 	include/RE/H/hkContactPointMaterial.h
 	include/RE/H/hkContainerAllocators.h
+	include/RE/H/hkEntityCinfo.h
 	include/RE/H/hkFinishLoadedObjectFlag.h
+	include/RE/H/hkFixedConstraintCinfo.h
+	include/RE/H/hkGenericConstraintCinfo.h
 	include/RE/H/hkLifoAllocator.h
+	include/RE/H/hkListShapeCinfo.h
 	include/RE/H/hkLocalFrame.h
 	include/RE/H/hkLocalFrameGroup.h
+	include/RE/H/hkMalleableConstraintCinfo.h
 	include/RE/H/hkMatrix3.h
 	include/RE/H/hkMemoryAllocator.h
 	include/RE/H/hkMemoryRouter.h
@@ -1072,12 +1099,16 @@ set(SOURCES
 	include/RE/H/hkMoppBvTreeShapeBase.h
 	include/RE/H/hkMotionState.h
 	include/RE/H/hkMultiThreadCheck.h
+	include/RE/H/hkPointerMap.h
 	include/RE/H/hkQsTransform.h
 	include/RE/H/hkQuaternion.h
+	include/RE/H/hkRagdollConstraintCinfo.h
 	include/RE/H/hkRefPtr.h
 	include/RE/H/hkRefVariant.h
 	include/RE/H/hkReferencedObject.h
 	include/RE/H/hkRotation.h
+	include/RE/H/hkSerializableCinfo.h
+	include/RE/H/hkShapeCinfo.h
 	include/RE/H/hkSimpleLocalFrame.h
 	include/RE/H/hkSmallArray.h
 	include/RE/H/hkSseMathTypes.h
@@ -1086,6 +1117,7 @@ set(SOURCES
 	include/RE/H/hkSweptTransform.h
 	include/RE/H/hkTransform.h
 	include/RE/H/hkVector4.h
+	include/RE/H/hkWorldObjectCinfo.h
 	include/RE/H/hkaAnimatedReferenceFrame.h
 	include/RE/H/hkaAnimation.h
 	include/RE/H/hkaAnimationBinding.h
@@ -1101,6 +1133,8 @@ set(SOURCES
 	include/RE/H/hkbBehaviorGraphData.h
 	include/RE/H/hkbBehaviorGraphStringData.h
 	include/RE/H/hkbBindable.h
+	include/RE/H/hkbBlenderGenerator.h
+	include/RE/H/hkbBlendingTransitionEffect.h
 	include/RE/H/hkbCharacter.h
 	include/RE/H/hkbCharacterControllerSetup.h
 	include/RE/H/hkbCharacterData.h
@@ -1110,17 +1144,31 @@ set(SOURCES
 	include/RE/H/hkbContext.h
 	include/RE/H/hkbEvent.h
 	include/RE/H/hkbEventBase.h
+	include/RE/H/hkbEventProperty.h
+	include/RE/H/hkbFootIkDriver.h
+	include/RE/H/hkbFootIkDriverInfo.h
+	include/RE/H/hkbFootIkGains.h
 	include/RE/H/hkbGenerator.h
+	include/RE/H/hkbGeneratorOutput.h
+	include/RE/H/hkbHandIkDriverInfo.h
+	include/RE/H/hkbMirroredSkeletonInfo.h
+	include/RE/H/hkbModifier.h
 	include/RE/H/hkbNode.h
 	include/RE/H/hkbNodeInfo.h
+	include/RE/H/hkbPoweredRagdollControlData.h
 	include/RE/H/hkbProjectData.h
 	include/RE/H/hkbProjectStringData.h
 	include/RE/H/hkbRagdollDriver.h
 	include/RE/H/hkbRigidBodySetup.h
+	include/RE/H/hkbRoleAttribute.h
 	include/RE/H/hkbShapeSetup.h
 	include/RE/H/hkbStateMachine.h
+	include/RE/H/hkbSymbolIdMap.h
+	include/RE/H/hkbTransitionEffect.h
 	include/RE/H/hkbVariableBindingSet.h
+	include/RE/H/hkbVariableInfo.h
 	include/RE/H/hkbVariableValueSet.h
+	include/RE/H/hkbWorldFromModelModeData.h
 	include/RE/H/hkp3AxisSweep.h
 	include/RE/H/hkpAabbPhantom.h
 	include/RE/H/hkpAction.h
@@ -1197,6 +1245,7 @@ set(SOURCES
 	include/RE/H/hkpRayShapeCollectionFilter.h
 	include/RE/H/hkpResponseModifier.h
 	include/RE/H/hkpRigidBody.h
+	include/RE/H/hkpRigidBodyCinfo.h
 	include/RE/H/hkpRootCdPoint.h
 	include/RE/H/hkpShape.h
 	include/RE/H/hkpShapeBuffer.h
@@ -1433,6 +1482,7 @@ set(SOURCES
 	include/RE/N/NiAnimationKey.h
 	include/RE/N/NiBackToFrontAccumulator.h
 	include/RE/N/NiBillboardNode.h
+	include/RE/N/NiBinaryExtraData.h
 	include/RE/N/NiBinaryStream.h
 	include/RE/N/NiBoneMatrixSetterI.h
 	include/RE/N/NiBooleanExtraData.h
@@ -1519,8 +1569,12 @@ set(SOURCES
 	include/RE/N/NiTexture.h
 	include/RE/N/NiTimeController.h
 	include/RE/N/NiTransform.h
+	include/RE/N/NiTriBasedGeomData.h
 	include/RE/N/NiTriBasedGeometry.h
 	include/RE/N/NiTriShape.h
+	include/RE/N/NiTriShapeData.h
+	include/RE/N/NiTriStrips.h
+	include/RE/N/NiTriStripsData.h
 	include/RE/N/NiUpdateData.h
 	include/RE/N/NiVisibleArray.h
 	include/RE/N/NightEyeEffect.h
@@ -1811,6 +1865,7 @@ set(SOURCES
 	include/RE/T/TESTopicInfo.h
 	include/RE/T/TESTopicInfoEvent.h
 	include/RE/T/TESTrackedStatsEvent.h
+	include/RE/T/TESTrapListener.h
 	include/RE/T/TESUniqueIDChangeEvent.h
 	include/RE/T/TESValueForm.h
 	include/RE/T/TESWaitStopEvent.h
@@ -1881,6 +1936,7 @@ set(SOURCES
 	include/RE/X/XAudio2.h
 	include/RE/Z/ZeroFunctionArguments.h
 	include/RE/Z/ZeroOverheadHeap.h
+	include/RE/Z/ZoneEntry.h
 	include/SKSE/API.h
 	include/SKSE/Events.h
 	include/SKSE/Impl/PCH.h

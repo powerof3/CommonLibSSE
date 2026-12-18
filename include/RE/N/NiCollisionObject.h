@@ -5,6 +5,7 @@
 namespace RE
 {
 	class NiAVObject;
+	class NiUpdateData;
 
 	class NiCollisionObject : public NiObject
 	{
@@ -24,11 +25,11 @@ namespace RE
 		bool          IsEqual(NiObject* a_object) override;              // 1C
 
 		// add
-		virtual void Unk_25(void);      // 25
-		virtual void Unk_26(void) = 0;  // 26
-		virtual void Unk_27(void) = 0;  // 27
-		virtual void Unk_28(void);      // 28 - { return; }
-		virtual void Unk_29(void);      // 29 - { return; }
+		virtual void SetSceneGraphObject(NiAVObject* a_object);   // 25
+		virtual void UpdateWorldData(NiUpdateData& a_data) = 0;   // 26
+		virtual void RecreateWorldData() = 0;                     // 27
+		virtual void Initialize(void* a_data);                    // 28 - { return; }
+		virtual void Convert(std::uint32_t a_unk, void* a_data);  // 29 - { return; }
 
 		// members
 		NiAVObject* sceneObject;  // 10

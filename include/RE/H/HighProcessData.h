@@ -352,7 +352,7 @@ namespace RE
 		bool                                                  arrested;                                  // 462
 		bool                                                  unk463;                                    // 463
 		bool                                                  unk464;                                    // 464
-		bool                                                  unk465;                                    // 465
+		bool                                                  doingSayTo;                                // 465
 		bool                                                  unk466;                                    // 466
 		bool                                                  unk467;                                    // 467
 		bool                                                  farGeometry;                               // 468

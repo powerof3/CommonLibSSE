@@ -1,9 +1,18 @@
 #pragma once
 
+#include "RE/H/hkBitField.h"
+#include "RE/H/hkPointerMap.h"
+#include "RE/H/hkQsTransform.h"
 #include "RE/H/hkReferencedObject.h"
+#include "RE/H/hkbWorldFromModelModeData.h"
 
 namespace RE
 {
+	class hkaRagdollInstance;
+	class hkaRagdollRigidBodyController;
+	class hkbCharacter;
+	class hkpRigidBody;
+
 	class hkbRagdollDriver : public hkReferencedObject
 	{
 	public:
@@ -13,31 +22,35 @@ namespace RE
 		~hkbRagdollDriver() override;  // 00
 
 		// members
-		std::uint64_t       unk10;                   // 10
-		std::uint64_t       unk18;                   // 18
-		std::uint64_t       unk20;                   // 20
-		std::uint64_t       unk28;                   // 28
-		std::uint64_t       unk30;                   // 30
-		std::uint64_t       unk38;                   // 38
-		std::uint64_t       unk40;                   // 40
-		std::uint64_t       unk48;                   // 48
-		std::uint64_t       unk50;                   // 50
-		hkArray<int32_t>    reportingWhenKeyframed;  // 58
-		std::uint64_t       unk68;                   // 68
-		std::uint64_t       unk70;                   // 70
-		std::uint64_t       unk78;                   // 78
-		hkbCharacter*       character;               // 80
-		hkaRagdollInstance* ragdoll;                 // 88
-		std::uint64_t       unk90;                   // 90
-		std::uint64_t       unk98;                   // 98
-		std::uint64_t       unkA0;                   // A0
-		std::uint64_t       unkA8;                   // A8
-		std::uint64_t       unkB0;                   // B0
-		std::uint32_t       unkB8;                   // B8
-		float               unkBC;                   // BC
-		float               unkC0;                   // C0
-		std::uint32_t       unkC4;                   // C4
-		std::uint64_t       unkC8;                   // C8
+		float                                     ragdollPoseBlendOutDuration;          // 10
+		hkbWorldFromModelModeData                 defaultWorldFromModelModeData;        // 14
+		bool                                      manageRagdollInWorld;                 // 1C
+		bool                                      useApproxPoseWS;                      // 1D
+		std::uint16_t                             pad1E;                                // 1E
+		hkQsTransform                             prevWorldFromModel;                   // 20
+		hkbWorldFromModelModeData                 worldFromModelModeData;               // 50
+		hkBitField                                reportingWhenKeyframed;               // 58
+		hkPointerMap<hkpRigidBody*, std::int32_t> attachedRigidBodies;                  // 70
+		hkbCharacter*                             character;                            // 80
+		hkaRagdollInstance*                       ragdoll;                              // 88
+		hkQsTransform*                            ragdollPoseWS;                        // 90
+		hkaRagdollRigidBodyController*            rigidBodyController;                  // 98
+		hkQsTransform*                            ragdollPoseHiResLocal;                // A0
+		hkQsTransform*                            prevPoseLocal;                        // A8
+		std::int32_t                              numPrevPoseLocal;                     // B0
+		float                                     prevRigidBodyControllerOnFraction;    // B4
+		float                                     prevPoweredControllerOnFraction;      // B8
+		float                                     timeSinceRigidBodyControllerEnabled;  // BC
+		float                                     timeSinceRagdollActive;               // C0
+		bool                                      shouldInitRagdoll;                    // C4
+		bool                                      shouldReinitRigidBodyController;      // C5
+		bool                                      enabled;                              // C6
+		bool                                      isPoweredControllerEnabled;           // C7
+		bool                                      isRigidBodyControllerEnabled;         // C8
+		bool                                      wasRigidBodyControllerEnabled;        // C9
+		bool                                      isRagdollPoseWSUsed;                  // CA
+		bool                                      areAllBonesKeyframed;                 // CB
+		std::uint32_t                             padCC;                                // CC
 	};
 	static_assert(sizeof(hkbRagdollDriver) == 0xD0);
 }
