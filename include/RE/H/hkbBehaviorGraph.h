@@ -8,6 +8,7 @@
 namespace RE
 {
 	class hkbBehaviorGraphData;
+	class hkbSymbolIdMap;
 	class hkbVariableValueSet;
 
 	class hkbBehaviorGraph : public hkbGenerator
@@ -25,18 +26,18 @@ namespace RE
 		~hkbBehaviorGraph() override;  // 00
 
 		// override (hkbGenerator)
-		hkClass* GetClassType() const override;                                                                     // 01
-		void     CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;  // 02
-		void     Activate(const hkbContext& a_context) override;                                                    // 04
-		void     Update(const hkbContext& a_context, float a_timestep) override;                                    // 05
-		void     Unk_06(void) override;                                                                             // 06
-		void     Deactivate(const hkbContext& a_context) override;                                                  // 07
-		void     Unk_09(void) override;                                                                             // 09
-		void     Unk_0C(void) override;                                                                             // 0C
-		void     Unk_16(void) override;                                                                             // 16 - { return 1; }
-		void     Generate(const hkbContext& a_context) override;                                                    // 17
-		void     Unk_18(void) override;                                                                             // 18 - { return 1; }
-		void     UpdateSync(const hkbContext& a_context) override;                                                  // 19
+		const hkClass* GetClassType() const override;                                                                                                                              // 01
+		void           CalcContentStatistics(hkStatisticsCollector* a_collector, const hkClass* a_class) const override;                                                           // 02
+		void           Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void           Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void           HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                 // 06
+		void           Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		void           GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		bool           IsBehaviorGraph() const override;                                                                                                                           // 16 - { return true; }
+		void           Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool           CanRecycleOutput() const override;                                                                                                                          // 18 - { return true; }
+		void           UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
 
 		// members
 		REX::TEnumSet<VariableMode, std::uint8_t> variableMode;                     // 048
@@ -54,10 +55,10 @@ namespace RE
 		hkRefVariant                              activeNodeTemplateToIndexMap;     // 0A0
 		hkRefVariant                              activeNodesChildrenIndices;       // 0A8
 		hkRefVariant                              globalTransitionData;             // 0B0
-		hkRefVariant                              eventIDMap;                       // 0B8
-		hkRefVariant                              attributeIDMap;                   // 0C0
-		hkRefVariant                              variableIDMap;                    // 0C8
-		hkRefVariant                              characterPropertyIDMap;           // 0D0
+		hkRefPtr<hkbSymbolIdMap>                  eventIDMap;                       // 0B8
+		hkRefPtr<hkbSymbolIdMap>                  attributeIDMap;                   // 0C0
+		hkRefPtr<hkbSymbolIdMap>                  variableIDMap;                    // 0C8
+		hkRefPtr<hkbSymbolIdMap>                  characterPropertyIDMap;           // 0D0
 		hkbVariableValueSet*                      variableValueSet;                 // 0D8
 		hkRefVariant                              nodeTemplateToCloneMap;           // 0E0
 		hkRefVariant                              nodeCloneToTemplateMap;           // 0E8

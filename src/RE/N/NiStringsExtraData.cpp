@@ -73,14 +73,16 @@ namespace RE
 		}
 
 		const auto oldValue = value;
-		NiFree(oldValue[*index]);
+		const auto indexValue = *index;
+
+		NiFree(oldValue[indexValue]);
 
 		if (--size == 0) {
 			value = nullptr;
 		} else {
 			value = NiAlloc<char*>(size);
-			std::memcpy(value, oldValue, sizeof(char*) * *index);
-			std::memcpy(value + *index, oldValue + *index + 1, sizeof(char*) * (size - *index));
+			std::memcpy(value, oldValue, sizeof(char*) * indexValue);
+			std::memcpy(value + indexValue, oldValue + indexValue + 1, sizeof(char*) * (size - indexValue));
 		}
 		NiFree(oldValue);
 

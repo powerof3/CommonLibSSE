@@ -18,19 +18,19 @@ namespace RE
 		~bhkCharacterRigidBody() override;  // 00
 
 		// override (bhkSerializable)
-		const NiRTTI* GetRTTI() const override;                           // 02
-		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;  // 17
-		void          LoadBinary(NiStream& a_stream) override;            // 18
-		void          LinkObject(NiStream& a_stream) override;            // 19
-		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
-		void          SaveBinary(NiStream& a_stream) override;            // 1B
-		void          AdjustRefCount(bool a_increment) override;          // 26
-		hkpWorld*     GetWorld1() override;                               // 27
-		ahkpWorld*    GetWorld2() override;                               // 28
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
+		const NiRTTI*        GetRTTI() const override;                           // 02
+		NiObject*            CreateClone(NiCloningProcess& a_cloning) override;  // 17
+		void                 LoadBinary(NiStream& a_stream) override;            // 18
+		void                 LinkObject(NiStream& a_stream) override;            // 19
+		bool                 RegisterStreamables(NiStream& a_stream) override;   // 1A
+		void                 SaveBinary(NiStream& a_stream) override;            // 1B
+		void                 AdjustRefCount(bool a_increment) override;          // 26
+		hkpWorld*            GetWorld1() override;                               // 27
+		ahkpWorld*           GetWorld2() override;                               // 28
+		void                 KillCinfo(bool a_free) override;                    // 2B
+		std::uint32_t        QCinfoSize() const override;                        // 2C - { return 0x80; }
+		void                 Init(const hkSerializableCinfo& a_cinfo) override;  // 2E
+		hkSerializableCinfo& CreateCinfo(bool& a_created) override;              // 2F
 
 		// members
 		bhkRigidBody*              rigidBody;                       // 20

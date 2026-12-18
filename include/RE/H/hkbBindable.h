@@ -7,6 +7,7 @@
 namespace RE
 {
 	class hkRefVariant;
+	class hkbBindableCollector;
 	class hkbVariableBindingSet;
 
 	class hkbBindable : public hkReferencedObject
@@ -18,7 +19,7 @@ namespace RE
 		~hkbBindable() override;  // 00
 
 		// add
-		virtual void Unk_03(void);  // 03
+		virtual void CollectBindables(hkbBindableCollector& a_collector);  // 03
 
 		// members
 		hkRefPtr<hkbVariableBindingSet> variableBindingSet;  // 10

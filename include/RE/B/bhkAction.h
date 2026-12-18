@@ -18,8 +18,8 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;  // 26
 		hkpWorld*     GetWorld1() override;                       // 27
 		ahkpWorld*    GetWorld2() override;                       // 28
-		void          MoveToWorld(bhkWorld* a_world) override;    // 29
-		void          RemoveFromCurrentWorld() override;          // 2A
+		bool          MoveToWorld(bhkWorld* a_world) override;    // 29
+		bool          RemoveFromCurrentWorld() override;          // 2A
 
 		// add
 		virtual void Unk_32(void);  // 32

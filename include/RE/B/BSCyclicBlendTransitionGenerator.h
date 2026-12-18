@@ -26,18 +26,18 @@ namespace RE
 		~BSCyclicBlendTransitionGenerator() override;  // 00
 
 		// override (hkbGenerator)
-		const hkClass* GetClassType() const override;                                   // 01
-		void           Activate(const hkbContext& a_context) override;                  // 04
-		void           Update(const hkbContext& a_context, float a_timestep) override;  // 05
-		void           Unk_06(void) override;                                           // 06
-		void           Deactivate(const hkbContext& a_context) override;                // 07
-		void           Unk_08(void) override;                                           // 08
-		void           Unk_09(void) override;                                           // 09
-		void           Unk_0A(void) override;                                           // 0A
-		void           Unk_0C(void) override;                                           // 0C
-		void           Generate(const hkbContext& a_context) override;                  // 17
-		void           Unk_18(void) override;                                           // 18 - { return currentMode != kBlending; }
-		void           UpdateSync(const hkbContext& a_context) override;                // 19
+		const hkClass* GetClassType() const override;                                                                                                                              // 01
+		void           Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void           Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void           HandleEvent(const hkbContext& a_context, const hkbEvent& a_event) override;                                                                                 // 06
+		void           Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		std::int32_t   GetMaxNumChildren(std::int32_t a_flags) override;                                                                                                           // 08
+		void           GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		bool           IsValid(hkStringPtr& a_errorString) const override;                                                                                                         // 0A
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		void           Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool           CanRecycleOutput() const override;                                                                                                                          // 18 - { return currentMode != kBlending; }
+		void           UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
 
 		// members
 		std::uint64_t                           pad48;                       // 48

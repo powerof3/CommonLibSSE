@@ -21,7 +21,7 @@ namespace RE
 		hkRefPtr<hkbGeneratorOutputListener>  generatorOutputListener;   // 28
 		bool                                  eventTriggeredTransition;  // 30
 		std::uint8_t                          pad31[7];                  // 31
-		hkRefVariant                          world;                     // 38
+		hkpWorld*                             world;                     // 38
 		hkbAttachmentManager*                 attachmentManager;         // 40
 		hkRefVariant                          animationCache;            // 48
 	};

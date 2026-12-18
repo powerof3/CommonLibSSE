@@ -39,8 +39,8 @@ namespace RE
 		void           Activate(const hkbContext& a_context) override;                             // 04
 		void           Update(const hkbContext& a_context, float a_timestep) override;             // 05 - { timeStep = a_timestep; }
 		void           Deactivate(const hkbContext& a_context) override;                           // 07
-		void           Unk_0A(void) override;                                                      // 0A
-		void           Unk_0C(void) override;                                                      // 0C
+		bool           IsValid(hkStringPtr& a_errorString) const override;                         // 0A
+		hkbNode*       CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                 // 0C
 		void           Modify(const hkbContext& a_context, hkbGeneratorOutput& a_inOut) override;  // 17
 
 		// members
