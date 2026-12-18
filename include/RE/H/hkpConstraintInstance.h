@@ -1,6 +1,9 @@
 #pragma once
 
+#include "RE/H/hkBaseTypes.h"
 #include "RE/H/hkReferencedObject.h"
+#include "RE/H/hkSmallArray.h"
+#include "RE/H/hkStringPtr.h"
 
 namespace RE
 {
