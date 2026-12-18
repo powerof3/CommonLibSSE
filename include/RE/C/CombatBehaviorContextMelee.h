@@ -39,7 +39,7 @@ namespace RE
 		ATTACK_TYPE                         attackType;          // 04
 		AITimeStamp                         finishedAttackTime;  // 08
 		std::uint32_t                       equipmentSet;        // 0C
-		const BSTArray<SetEventData>*       attackArray;         // 10
+		BSTArray<SetEventData>*             attackArray;         // 10
 		BSTArray<CombatAttackData>          attackData;          // 18
 		float                               maxAttackDistance;   // 30
 		float                               speedMult;           // 34

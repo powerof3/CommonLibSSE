@@ -23,7 +23,7 @@ namespace RE
 		// members
 		CFilter                                                 collisionFilterInfo;  // 00
 		std::uint32_t                                           pad04;                // 04
-		const hkpShape*                                         shape;                // 08
+		hkpShape*                                               shape;                // 08
 		REX::TEnum<hkpWorldObject::BroadPhaseType, std::int8_t> broadPhaseType;       // 10
 		std::uint8_t                                            pad11;                // 11
 		std::uint16_t                                           pad12;                // 12
