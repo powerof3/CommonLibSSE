@@ -42,7 +42,7 @@ namespace RE
 		void                  SaveBinary(NiStream& a_stream) override;             // 1B
 		bool                  IsEqual(NiObject* a_object) override;                // 1C
 		void                  SetSceneGraphObject(NiAVObject* a_object) override;  // 25 - { NiCollisionObject::SetSceneGraphObject(a_object); }
-		void                  UpdateWorldData(NiUpdateData* a_data) override;      // 26
+		void                  UpdateWorldData(NiUpdateData& a_data) override;      // 26
 		void                  RecreateWorldData() override;                        // 27 - { return; }
 
 		// add

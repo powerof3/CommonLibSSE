@@ -25,7 +25,7 @@ namespace RE
 		bool                     RegisterStreamables(NiStream& a_stream) override;                                               // 1A - { return bhkCollisionObject::RegisterStreamables(a_stream); }
 		void                     SaveBinary(NiStream& a_stream) override;                                                        // 1B
 		bool                     IsEqual(NiObject* a_object) override;                                                           // 1C
-		void                     UpdateWorldData(NiUpdateData* a_data) override;                                                 // 26
+		void                     UpdateWorldData(NiUpdateData& a_data) override;                                                 // 26
 		void                     hktoNiTransform() override;                                                                     // 2B
 		void                     SetMotionType(hkpMotion::MotionType a_type, bhkWorldObject* a_body, bool a_activate) override;  // 2E
 

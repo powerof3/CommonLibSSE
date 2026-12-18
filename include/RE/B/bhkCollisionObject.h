@@ -20,7 +20,7 @@ namespace RE
 		void          LinkObject(NiStream& a_stream) override;                                                        // 19 - { bhkNiCollisionObject::LinkObject(a_stream); }
 		bool          RegisterStreamables(NiStream& a_stream) override;                                               // 1A - { return bhkNiCollisionObject::RegisterStreamables(a_stream); }
 		void          SaveBinary(NiStream& a_stream) override;                                                        // 1B - { bhkNiCollisionObject::SaveBinary(a_stream); }
-		void          UpdateWorldData(NiUpdateData* a_data) override;                                                 // 26
+		void          UpdateWorldData(NiUpdateData& a_data) override;                                                 // 26
 		NiPoint3      GetVelocity() override;                                                                         // 2A
 		void          hktoNiTransform() override;                                                                     // 2B
 		void          NitohkTransform() override;                                                                     // 2C

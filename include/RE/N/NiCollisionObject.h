@@ -26,7 +26,7 @@ namespace RE
 
 		// add
 		virtual void SetSceneGraphObject(NiAVObject* a_object);   // 25
-		virtual void UpdateWorldData(NiUpdateData* a_data) = 0;   // 26
+		virtual void UpdateWorldData(NiUpdateData& a_data) = 0;   // 26
 		virtual void RecreateWorldData() = 0;                     // 27
 		virtual void Initialize(void* a_data);                    // 28 - { return; }
 		virtual void Convert(std::uint32_t a_unk, void* a_data);  // 29 - { return; }
