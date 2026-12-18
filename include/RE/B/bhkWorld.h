@@ -24,15 +24,15 @@ namespace RE
 		~bhkWorld() override;  // 00
 
 		// override (bhkSerializable)
-		virtual const NiRTTI* GetRTTI() const override;                                    // 02
-		virtual void          SetReferencedObject(hkReferencedObject* a_object) override;  // 25
-		virtual void          AdjustRefCount(bool a_increment) override;                   // 26
-		virtual hkpWorld*     GetWorld1() override;                                        // 27 - { return referencedObject.ptr; }
-		virtual ahkpWorld*    GetWorld2() override;                                        // 28 - { return referencedObject.ptr; }
-		virtual void          Unk_2B(void) override;                                       // 2B
-		virtual void          Unk_2C(void) override;                                       // 2C - { return 1; }
-		virtual void          Unk_2E(void) override;                                       // 2E
-		virtual void          Unk_2F(void) override;                                       // 2F
+		virtual const NiRTTI*        GetRTTI() const override;                                    // 02
+		virtual void                 SetReferencedObject(hkReferencedObject* a_object) override;  // 25
+		virtual void                 AdjustRefCount(bool a_increment) override;                   // 26
+		virtual hkpWorld*            GetWorld1() override;                                        // 27 - { return referencedObject.ptr; }
+		virtual ahkpWorld*           GetWorld2() override;                                        // 28 - { return referencedObject.ptr; }
+		virtual void                 KillCinfo(bool a_free) override;                             // 2B
+		virtual std::uint32_t        QCinfoSize() const override;                                 // 2C - { return 0x100; }
+		virtual void                 Init(const hkSerializableCinfo& a_cinfo) override;           // 2E
+		virtual hkSerializableCinfo& CreateCinfo(bool& a_created) override;                       // 2F
 
 		// add
 		virtual void Unk_32(void);                                              // 32

@@ -41,23 +41,23 @@ namespace RE
 		~hkbBlendingTransitionEffect() override;  // 00
 
 		// override (hkbTransitionEffect)
-		const hkClass* GetClassType() const override;                                   // 01
-		void           Activate(const hkbContext& a_context) override;                  // 04
-		void           Update(const hkbContext& a_context, float a_timestep) override;  // 05
-		void           Deactivate(const hkbContext& a_context) override;                // 07
-		void           Unk_09(void) override;                                           // 09
-		void           Unk_0C(void) override;                                           // 0C
-		void           Unk_0D(void) override;                                           // 0D
-		void           Unk_0E(void) override;                                           // 0E
-		void           Unk_10(void) override;                                           // 10
-		void           Generate(const hkbContext& a_context) override;                  // 17
-		void           Unk_18(void) override;                                           // 18
-		void           UpdateSync(const hkbContext& a_context) override;                // 19
-		bool           IsDone() override;                                               // 1C
-		void           SetFromGenerator(hkbGenerator* a_fromGen) override;              // 1D
-		void           SetToGenerator(hkbGenerator* a_toGen) override;                  // 1E
-		float          GetFromGeneratorBlendOutTime() override;                         // 1F
-		float          GetToGeneratorBlendInTime() override;                            // 20
+		const hkClass*      GetClassType() const override;                                                                                                                              // 01
+		void                Activate(const hkbContext& a_context) override;                                                                                                             // 04
+		void                Update(const hkbContext& a_context, float a_timestep) override;                                                                                             // 05
+		void                Deactivate(const hkbContext& a_context) override;                                                                                                           // 07
+		void                GetChildren(std::int32_t a_flags, ChildrenInfo& a_childrenInfo) override;                                                                                   // 09
+		hkbNode*            CloneNode(hkbBehaviorGraph& a_rootBehavior) const override;                                                                                                 // 0C
+		hkReferencedObject* CreateInternalState() override;                                                                                                                             // 0D
+		void                GetInternalState(hkReferencedObject& a_internalState) const override;                                                                                       // 0E
+		void                SetInternalState(const hkReferencedObject& a_internalState) override;                                                                                       // 10
+		void                Generate(const hkbContext& a_context, const hkbGeneratorOutput** a_activeChildrenOutput, hkbGeneratorOutput& a_output, float a_timeOffset) const override;  // 17
+		bool                CanRecycleOutput() const override;                                                                                                                          // 18
+		void                UpdateSync(const hkbContext& a_context, hkbNodeInfo& a_inOutNodeInfo) override;                                                                             // 19
+		bool                IsDone() override;                                                                                                                                          // 1C
+		void                SetFromGenerator(hkbGenerator* a_fromGen) override;                                                                                                         // 1D
+		void                SetToGenerator(hkbGenerator* a_toGen) override;                                                                                                             // 1E
+		float               GetFromGeneratorBlendOutTime() override;                                                                                                                    // 1F
+		float               GetToGeneratorBlendInTime() override;                                                                                                                       // 20
 
 		// add
 		virtual bool                  IsSyncable(hkbBehaviorGraph& a_behaviorGraph);                // 21

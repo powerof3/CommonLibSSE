@@ -26,10 +26,10 @@ namespace RE
 		void          AdjustRefCount(bool a_increment) override;                   // 26
 		hkpWorld*     GetWorld1() override;                                        // 27
 		ahkpWorld*    GetWorld2() override;                                        // 28 - { return GetWorld1(); }
-		void          MoveToWorld(bhkWorld* a_world) override;                     // 29
-		void          RemoveFromCurrentWorld() override;                           // 2A
-		void          Unk_2D(void) override;                                       // 2D
-		void          Unk_2E(void) override;                                       // 2E
+		bool          MoveToWorld(bhkWorld* a_world) override;                     // 29
+		bool          RemoveFromCurrentWorld() override;                           // 2A
+		std::int32_t  LoadCInfo(NiStream& a_stream) override;                      // 2D
+		void          Init(const hkSerializableCinfo& a_cinfo) override;           // 2E
 
 		// add
 		virtual void       SetEntityA(hkpEntity* a_entity);                // 32

@@ -29,7 +29,7 @@ namespace RE
 		~hkbTransitionEffect() override;  // 00
 
 		// override (hkbGenerator)
-		void Unk_13(void) override;  // 13 - { return 1; }
+		bool IsTransitionEffect() const override;  // 13 - { return true; }
 
 		// add
 		virtual bool  IsDone() = 0;                                   // 1C
