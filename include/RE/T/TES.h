@@ -69,7 +69,10 @@ namespace RE
 			BSEventNotifyControl ProcessEvent(const BSSystemEvent* a_event, BSTEventSource<BSSystemEvent>* a_eventSource) override;  // 01
 
 			// members
-			std::uint64_t unk08;  // 08
+			bool          unk08;  // 08
+			std::uint8_t  pad09;  // 09
+			std::uint16_t pad0A;  // 0A
+			std::uint32_t pad0C;  // 0C
 		};
 		static_assert(sizeof(SystemEventAdapter) == 0x10);
 

@@ -38,7 +38,7 @@ namespace RE
 		void          SaveBinary(NiStream& a_stream) override;                                          // 1B
 		bool          IsEqual(NiObject* a_object) override;                                             // 1C
 		void          UpdateWorldBound() override;                                                      // 2F
-		void          UpdateWorldData(NiUpdateData* a_data) override;                                   // 30
+		void          UpdateWorldData(NiUpdateData& a_data) override;                                   // 30
 		void          OnVisible(NiCullingProcess& a_process, std::int32_t a_alphaGroupIndex) override;  // 34
 
 		[[nodiscard]] FaceMode GetMode() const

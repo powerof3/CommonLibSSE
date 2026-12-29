@@ -101,7 +101,7 @@ namespace RE
 		virtual void        UpdateSelectedDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                             // 2D
 		virtual void        UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);                                // 2E
 		virtual void        UpdateWorldBound();                                                                                 // 2F - { return; }
-		virtual void        UpdateWorldData(NiUpdateData* a_data);                                                              // 30
+		virtual void        UpdateWorldData(NiUpdateData& a_data);                                                              // 30
 		virtual void        UpdateTransformAndBounds(NiUpdateData& a_data);                                                     // 31
 		virtual void        PreAttachUpdate(NiNode* a_parent, NiUpdateData& a_data);                                            // 32
 		virtual void        PostAttachUpdate();                                                                                 // 33

@@ -25,7 +25,7 @@ namespace RE
 		void          SaveBinary(NiStream& a_stream) override;            // 1B - { return; }
 		bool          IsEqual(NiObject* a_object) override;               // 1C
 		void          UpdateWorldBound() override;                        // 2F - { return; }
-		void          UpdateWorldData(NiUpdateData* a_data) override;     // 30
+		void          UpdateWorldData(NiUpdateData& a_data) override;     // 30
 
 		static bool BoundInFrustum(const NiBound& a_bound, RE::NiCamera* a_camera);
 		bool        NodeInFrustum(NiAVObject* a_node);

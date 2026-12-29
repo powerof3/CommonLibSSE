@@ -23,7 +23,7 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
 		void          SaveBinary(NiStream& a_stream) override;            // 1B
 		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          UpdateWorldData(NiUpdateData* a_data) override;     // 30
+		void          UpdateWorldData(NiUpdateData& a_data) override;     // 30
 
 		// add
 		virtual bool ParseNameForValue();  // 35

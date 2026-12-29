@@ -15,7 +15,7 @@ namespace RE
 
 		// override (bhkWorldObject)
 		const NiRTTI* GetRTTI() const override;           // 02
-		void          RemoveFromCurrentWorld() override;  // 2A
+		bool          RemoveFromCurrentWorld() override;  // 2A
 
 		// members
 		std::uint64_t unk28;  // 28

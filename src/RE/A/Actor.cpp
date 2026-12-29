@@ -639,9 +639,9 @@ namespace RE
 		if (!a_item) {
 			return 0;
 		}
-		const auto& inv = GetInventory();
 
-		const auto it = inv.find(a_item);
+		const auto& inv = GetInventory();
+		const auto  it = inv.find(a_item);
 		if (it != inv.end()) {
 			return it->second.first;
 		}
@@ -720,9 +720,9 @@ namespace RE
 		if (!base) {
 			return;
 		}
-		const uint32_t perkCount = base->perkCount;
-		for (uint32_t i = 0; i < perkCount; ++i) {
-			BGSPerk* perk = base->perks[i].perk;
+		const std::uint32_t perkCount = base->perkCount;
+		for (std::uint32_t i = 0; i < perkCount; ++i) {
+			const auto perk = base->perks[i].perk;
 			if (!perk) {
 				continue;
 			}
@@ -1549,13 +1549,6 @@ namespace RE
 		using func_t = decltype(&Actor::TrespassAlarm);
 		static REL::Relocation<func_t> func{ RELOCATION_ID(36432, 37427) };
 		return func(this, a_ref, a_ownership, a_crime);
-	}
-
-	void Actor::TryStagger(float a_staggerMult, Actor* a_attacker)
-	{
-		using func_t = decltype(&Actor::TryStagger);
-		static REL::Relocation<func_t> func{ RELOCATION_ID(36700, 37710) };
-		func(this, a_staggerMult, a_attacker);
 	}
 
 	void Actor::UpdateArmorAbility(TESForm* a_armor, ExtraDataList* a_extraData)

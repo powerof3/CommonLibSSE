@@ -20,7 +20,7 @@ namespace RE
 		bool          RegisterStreamables(NiStream& a_stream) override;  // 1A
 		void          SaveBinary(NiStream& a_stream) override;           // 1B
 		bool          IsEqual(NiObject* a_object) override;              // 1C
-		void          MoveToWorld(bhkWorld* a_world) override;           // 29
+		bool          MoveToWorld(bhkWorld* a_world) override;           // 29
 	};
 	static_assert(sizeof(bhkUnaryAction) == 0x20);
 }

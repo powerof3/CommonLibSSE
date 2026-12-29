@@ -21,23 +21,23 @@ namespace RE
 		~bhkRigidBody() override;  // 00
 
 		// override (bhkEntity)
-		const NiRTTI* GetRTTI() const override;                           // 02
-		bhkRigidBody* AsBhkRigidBody() override;                          // 15 - { return this; }
-		NiObject*     CreateClone(NiCloningProcess& a_cloning) override;  // 17
-		void          LoadBinary(NiStream& a_stream) override;            // 18
-		void          LinkObject(NiStream& a_stream) override;            // 19
-		bool          RegisterStreamables(NiStream& a_stream) override;   // 1A
-		void          SaveBinary(NiStream& a_stream) override;            // 1B
-		bool          IsEqual(NiObject* a_object) override;               // 1C
-		void          MoveToWorld(bhkWorld* a_world) override;            // 29
-		void          RemoveFromCurrentWorld() override;                  // 2A
-		void          Unk_2B(void) override;                              // 2B
-		void          Unk_2C(void) override;                              // 2C - { return 0x110; }
-		void          Unk_2D(void) override;                              // 2D
-		void          Unk_2E(void) override;                              // 2E
-		void          Unk_2F(void) override;                              // 2F
-		void          Unk_30(void) override;                              // 30
-		void          Unk_32(void) override;                              // 32
+		const NiRTTI*        GetRTTI() const override;                           // 02
+		bhkRigidBody*        AsBhkRigidBody() override;                          // 15 - { return this; }
+		NiObject*            CreateClone(NiCloningProcess& a_cloning) override;  // 17
+		void                 LoadBinary(NiStream& a_stream) override;            // 18
+		void                 LinkObject(NiStream& a_stream) override;            // 19
+		bool                 RegisterStreamables(NiStream& a_stream) override;   // 1A
+		void                 SaveBinary(NiStream& a_stream) override;            // 1B
+		bool                 IsEqual(NiObject* a_object) override;               // 1C
+		bool                 MoveToWorld(bhkWorld* a_world) override;            // 29
+		bool                 RemoveFromCurrentWorld() override;                  // 2A
+		void                 KillCinfo(bool a_free) override;                    // 2B
+		std::uint32_t        QCinfoSize() const override;                        // 2C - { return 0x110; }
+		std::int32_t         LoadCInfo(NiStream& a_stream) override;             // 2D
+		void                 Init(const hkSerializableCinfo& a_cinfo) override;  // 2E
+		hkSerializableCinfo& CreateCinfo(bool& a_created) override;              // 2F
+		void                 Kill() override;                                    // 30
+		void                 Unk_32(void) override;                              // 32
 
 		// add
 		virtual void GetPosition(hkVector4& a_outPosition);                                    // 33
