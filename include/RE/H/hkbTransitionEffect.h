@@ -32,11 +32,11 @@ namespace RE
 		bool IsTransitionEffect() const override;  // 13 - { return true; }
 
 		// add
-		virtual bool  IsDone() = 0;                                  // 1C
+		virtual bool  IsDone() = 0;                                   // 1C
 		virtual void  SetFromGenerator(hkbGenerator* a_fromGen) = 0;  // 1D
 		virtual void  SetToGenerator(hkbGenerator* a_toGen) = 0;      // 1E
-		virtual float GetFromGeneratorBlendOutTime() = 0;            // 1F
-		virtual float GetToGeneratorBlendInTime() = 0;               // 20
+		virtual float GetFromGeneratorBlendOutTime() = 0;             // 1F
+		virtual float GetToGeneratorBlendInTime() = 0;                // 20
 
 		// members
 		SelfTransitionMode selfTransitionMode;  // 48
