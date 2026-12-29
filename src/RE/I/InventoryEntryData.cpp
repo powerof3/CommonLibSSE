@@ -209,7 +209,7 @@ namespace RE
 
 		if (extraLists) {
 			for (const auto& xList : *extraLists) {
-				const auto xEnch = xList->GetByType<ExtraEnchantment>();
+				const auto xEnch = xList ? xList->GetByType<ExtraEnchantment>() : nullptr;
 				if (xEnch && xEnch->enchantment) {
 					return true;
 				}
