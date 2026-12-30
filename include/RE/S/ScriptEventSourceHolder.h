@@ -10,6 +10,10 @@ namespace RE
 	struct TESActivateEvent;
 	struct TESActiveEffectApplyRemoveEvent;
 	struct TESActorLocationChangeEvent;
+#ifdef SKYRIM_SUPPORT_AE
+	struct TESAmiiboForcedStopDetectionEvent;
+	struct TESAmiiboTouchEvent;
+#endif
 	struct TESBookReadEvent;
 	struct TESCellAttachDetachEvent;
 	struct TESCellFullyLoadedEvent;
@@ -115,7 +119,13 @@ namespace RE
 		public BSTEventSource<TESWaitStartEvent>,                // 1130 - ?
 		public BSTEventSource<TESWaitStopEvent>,                 // 1188 - ?
 		public BSTEventSource<TESSwitchRaceCompleteEvent>,       // 11E0
-		public BSTEventSource<TESFastTravelEndEvent>             // 1238
+#ifndef SKYRIM_SUPPORT_AE
+		public BSTEventSource<TESFastTravelEndEvent>  // 1238
+#else
+		public BSTEventSource<TESFastTravelEndEvent>,             // 1238
+		public BSTEventSource<TESAmiiboTouchEvent>,               // 1290
+		public BSTEventSource<TESAmiiboForcedStopDetectionEvent>  // 12E8
+#endif
 	{
 	public:
 		static ScriptEventSourceHolder* GetSingleton();
@@ -155,5 +165,9 @@ namespace RE
 			GetEventSource<T>()->SendEvent(a_event);
 		}
 	};
+#ifndef SKYRIM_SUPPORT_AE
 	static_assert(sizeof(ScriptEventSourceHolder) == 0x1290);
+#else
+	static_assert(sizeof(ScriptEventSourceHolder) == 0x1340);
+#endif
 }

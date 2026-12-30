@@ -68,33 +68,29 @@ namespace RE
 		float                 pickAngle;            // 0DC
 		float                 lockAngle;            // 0E0
 		float                 damagePickAngle;      // 0E4
-		float                 pickBreakSeconds;     // 0E8
-		BSSoundHandle         pickTensionSound;     // 0EC
-		float                 unk0F8;               // 0F8
-		float                 sweetSpotAngle;       // 0FC
-		float                 partialPickAngle;     // 100
-		std::uint32_t         numBrokenPicks;       // 104
-		bool                  init3DElements;       // 108
-		bool                  animating;            // 109
-		bool                  unk10A;               // 10A
-		bool                  menuCleared;          // 10B
-		bool                  animationFinished;    // 10C
-		bool                  isLockpickingCrime;   // 10D
-		std::uint8_t          unk10E;               // 10E
-		std::uint8_t          pad10F;               // 10F
 #ifdef SKYRIM_SUPPORT_AE
-		float         unk110;     // 110
-		float         unk114;     // 114
-		std::uint32_t unk118;     // 118
-		bool          unk11C;     // 11C
-		bool          unk11D;     // 11D
-		bool          unk11E;     // 11E
-		bool          unk11F;     // 11F
-		bool          unk120;     // 120
-		bool          unk121;     // 121
-		bool          unk122;     // 122
-		std::uint8_t  pad123[5];  // 123
+		std::uint64_t unk0E8;    // 0E8
+		std::uint32_t unk0F0;    // 0F0
+		bool          unk0F4;    // 0F4
+		bool          unk0F5;    // 0F5
+		bool          unk0F6;    // 0F6
+		std::uint8_t  pad0F7;    // 0F7
+		std::uint32_t unk0F8AE;  // 0F8
 #endif
+		float         pickBreakSeconds;    // 0E8, 0FC
+		BSSoundHandle pickTensionSound;    // 0EC, 100
+		float         unk0F8;              // 0F8, 10C
+		float         sweetSpotAngle;      // 0FC, 110
+		float         partialPickAngle;    // 100, 114
+		std::uint32_t numBrokenPicks;      // 104, 118
+		bool          init3DElements;      // 108, 11C
+		bool          animating;           // 109, 11D
+		bool          unk10A;              // 10A, 11E
+		bool          menuCleared;         // 10B, 11F
+		bool          animationFinished;   // 10C, 120
+		bool          isLockpickingCrime;  // 10D, 121
+		std::uint8_t  unk10E;              // 10E, 122
+		std::uint8_t  pad10F;              // 10F, 123
 	};
 #ifndef SKYRIM_SUPPORT_AE
 	static_assert(sizeof(LockpickingMenu) == 0x110);

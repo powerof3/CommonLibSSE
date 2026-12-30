@@ -57,13 +57,12 @@ namespace RE
 		std::uint32_t unk84;                // 84
 		bool          cameraOverride;       // 88
 		bool          cameraPitchOverride;  // 89
-		std::uint16_t unk8A;                // 8A
-		std::uint64_t unk90;                // 90
+		bool          unk8A;                // 8A
+		bool          unk8B;                // 8B
+		bool          unk8C;                // 8C
+		std::uint8_t  pad8D;                // 8D
+		std::uint16_t pad8E;                // 8E
 #endif
 	};
-#ifndef SKYRIM_SUPPORT_AE
 	static_assert(sizeof(FirstPersonState) == 0x90);
-#else
-	static_assert(sizeof(FirstPersonState) == 0x98);
-#endif
 }
