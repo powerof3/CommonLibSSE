@@ -39,8 +39,7 @@ namespace RE
 		BSFixedString gestureRaiseShield;  // 48
 		BSFixedString gestureDropShield;   // 50
 #endif
-		std::uint32_t heldTimeMs;  // 18
-		std::uint32_t unk1C;       // 1C
+		std::uint64_t heldTimeMs;  // 18
 		BSFixedString controlID;   // 20
 #ifdef SKYRIM_SUPPORT_AE
 		std::uint64_t unk68;  // 68
